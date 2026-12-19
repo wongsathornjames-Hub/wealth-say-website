@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Wealth Say Emblem">
+  <defs>
+    <radialGradient id="ws-emblem-bg" cx="50%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#1C1B18"/>
+      <stop offset="60%" stop-color="#141413"/>
+      <stop offset="100%" stop-color="#0A0A0B"/>
+    </radialGradient>
+    <linearGradient id="ws-emblem-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8E7B9"/>
+      <stop offset="32%" stop-color="#E8CA8C"/>
+      <stop offset="64%" stop-color="#D4AF6A"/>
+      <stop offset="100%" stop-color="#A8843F"/>
+    </linearGradient>
+    <linearGradient id="ws-emblem-gold-v" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F1DCA7"/>
+      <stop offset="55%" stop-color="#D4AF6A"/>
+      <stop offset="100%" stop-color="#A8843F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Obsidian Backing Disc -->
+  <circle cx="60" cy="60" r="56" fill="url(#ws-emblem-bg)"/>
+
+  <!-- Concentric Gold Rings -->
+  <circle cx="60" cy="60" r="53.5" fill="none" stroke="url(#ws-emblem-gold)" stroke-width="3.2"/>
+  <circle cx="60" cy="60" r="47" fill="none" stroke="#D4AF6A" stroke-opacity="0.42" stroke-width="1.1"/>
+
+  <!-- Cardinal Gold Diamonds -->
+  <polygon points="60,4 62.5,6.5 60,9 57.5,6.5" fill="#F1DCA7"/>
+  <polygon points="113.5,57.5 116,60 113.5,62.5 111,60" fill="#F1DCA7"/>
+  <polygon points="60,111 62.5,113.5 60,116 57.5,113.5" fill="#F1DCA7"/>
+  <polygon points="6.5,57.5 9,60 6.5,62.5 4,60" fill="#F1DCA7"/>
+
+  <!-- Heraldic Shield -->
+  <path d="M60 20 L92 31.5 V58.5 C92 78.5 77.5 92.5 60 100 C42.5 92.5 28 78.5 28 58.5 V31.5 Z"
+        fill="#0E0D0C" stroke="url(#ws-emblem-gold)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M60 25.5 L86.5 35 V58 C86.5 74.8 74.5 87 60 93.8 C45.5 87 33.5 74.8 33.5 58 V35 Z"
+        fill="none" stroke="#F1DCA7" stroke-opacity="0.34" stroke-width="1"/>
+
+  <!-- Pure-Vector WS Monogram -->
+  <g fill="none" stroke="url(#ws-emblem-gold-v)" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M37.5 46.5 L43.5 71.5 L49.5 53 L55.5 71.5 L61.5 46.5" stroke-width="3.5"/>
+    <path d="M35 46.5 H41 M58 46.5 H64" stroke-width="2.1"/>
+  </g>
+  <path d="M81.5 51.2 C80.2 46.8 75.8 45.6 71.5 46.2 C67.2 46.8 64.6 49.6 64.9 53.1 C65.2 56.9 69.2 58.1 73.6 59.3 C78.4 60.6 82 62.4 81.7 67.1 C81.4 71.1 77.4 73.2 72.3 73.2 C67.4 73.2 64.4 70.6 63.8 67.2"
+        fill="none" stroke="url(#ws-emblem-gold-v)" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

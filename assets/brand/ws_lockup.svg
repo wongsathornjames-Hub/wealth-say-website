@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 284" width="600" height="284" role="img" aria-label="Wealth Say — Investment &amp; Insights">
+  <defs>
+    <radialGradient id="ws-lk-bg" cx="50%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#1C1B18"/>
+      <stop offset="60%" stop-color="#141413"/>
+      <stop offset="100%" stop-color="#0A0A0B"/>
+    </radialGradient>
+    <linearGradient id="ws-lk-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8E7B9"/>
+      <stop offset="32%" stop-color="#E8CA8C"/>
+      <stop offset="64%" stop-color="#D4AF6A"/>
+      <stop offset="100%" stop-color="#A8843F"/>
+    </linearGradient>
+    <linearGradient id="ws-lk-gold-v" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F8E7B9"/>
+      <stop offset="48%" stop-color="#E8CA8C"/>
+      <stop offset="82%" stop-color="#D4AF6A"/>
+      <stop offset="100%" stop-color="#A8843F"/>
+    </linearGradient>
+    <linearGradient id="ws-lk-rule" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D4AF6A" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#D4AF6A" stop-opacity="0.78"/>
+      <stop offset="50%" stop-color="#F1DCA7" stop-opacity="1"/>
+      <stop offset="78%" stop-color="#D4AF6A" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#D4AF6A" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Centered Pure-Vector WS Shield + Ring Emblem -->
+  <g transform="translate(240, 12)">
+    <circle cx="60" cy="60" r="56" fill="url(#ws-lk-bg)"/>
+    <circle cx="60" cy="60" r="53.5" fill="none" stroke="url(#ws-lk-gold)" stroke-width="3.2"/>
+    <circle cx="60" cy="60" r="47" fill="none" stroke="#D4AF6A" stroke-opacity="0.42" stroke-width="1.1"/>
+    <polygon points="60,4 62.5,6.5 60,9 57.5,6.5" fill="#F1DCA7"/>
+    <polygon points="113.5,57.5 116,60 113.5,62.5 111,60" fill="#F1DCA7"/>
+    <polygon points="60,111 62.5,113.5 60,116 57.5,113.5" fill="#F1DCA7"/>
+    <polygon points="6.5,57.5 9,60 6.5,62.5 4,60" fill="#F1DCA7"/>
+    <path d="M60 20 L92 31.5 V58.5 C92 78.5 77.5 92.5 60 100 C42.5 92.5 28 78.5 28 58.5 V31.5 Z"
+          fill="#0E0D0C" stroke="url(#ws-lk-gold)" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M60 25.5 L86.5 35 V58 C86.5 74.8 74.5 87 60 93.8 C45.5 87 33.5 74.8 33.5 58 V35 Z"
+          fill="none" stroke="#F1DCA7" stroke-opacity="0.34" stroke-width="1"/>
+    <g fill="none" stroke="url(#ws-lk-gold-v)" stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M37.5 46.5 L43.5 71.5 L49.5 53 L55.5 71.5 L61.5 46.5" stroke-width="3.5"/>
+      <path d="M35 46.5 H41 M58 46.5 H64" stroke-width="2.1"/>
+    </g>
+    <path d="M81.5 51.2 C80.2 46.8 75.8 45.6 71.5 46.2 C67.2 46.8 64.6 49.6 64.9 53.1 C65.2 56.9 69.2 58.1 73.6 59.3 C78.4 60.6 82 62.4 81.7 67.1 C81.4 71.1 77.4 73.2 72.3 73.2 C67.4 73.2 64.4 70.6 63.8 67.2"
+          fill="none" stroke="url(#ws-lk-gold-v)" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Gold Hairline Divider + Center Diamond -->
+  <rect x="96" y="151.5" width="408" height="1.2" fill="url(#ws-lk-rule)"/>
+  <polygon points="300,148 304,152 300,156 296,152" fill="#F1DCA7"/>
+
+  <!-- Pure-Vector WEALTH SAY Wordmark (y: 174..216, centered at x=300) -->
+  <g fill="none" stroke="url(#ws-lk-gold-v)" stroke-width="3.9" stroke-linecap="square" stroke-linejoin="miter">
+    <!-- W -->
+    <path d="M91 175 L101 215 L114 185 L127 215 L137 175"/>
+    <!-- E -->
+    <path d="M178 175 H150 V215 H179 M150 195 H174"/>
+    <!-- A -->
+    <path d="M191 215 L209 175 L227 215 M197.5 202 H220.5"/>
+    <!-- L -->
+    <path d="M240 175 V215 H267"/>
+    <!-- T -->
+    <path d="M275 175 H311 M293 175 V215"/>
+    <!-- H -->
+    <path d="M322 175 V215 M356 175 V215 M322 195 H356"/>
+    <!-- S -->
+    <path d="M413 182 C410.5 175.8 403.5 174 397.5 174.8 C390.8 175.6 385.5 179.8 386 185.6 C386.6 192.2 394.5 193.8 401.5 195.8 C409.5 198 415 201 414.5 207.8 C414 213.8 407.2 216.2 399.5 216.2 C391.5 216.2 386.2 212.5 384.8 207.2" stroke-linecap="round"/>
+    <!-- A -->
+    <path d="M427 215 L445 175 L463 215 M433.5 202 H456.5"/>
+    <!-- Y -->
+    <path d="M474 175 L491 196.5 L508 175 M491 196.5 V215"/>
+  </g>
+
+  <!-- Delicate Classical Serif Caps on Wordmark -->
+  <g fill="none" stroke="#F1DCA7" stroke-opacity="0.85" stroke-width="1.8" stroke-linecap="square">
+    <path d="M87 175 H95.5 M132.5 175 H141"/>
+    <path d="M146.5 175 H154 M146.5 215 H154 M178 175 V179.5 M179 215 V210.5"/>
+    <path d="M187 215 H196 M222 215 H231"/>
+    <path d="M236 175 H244 M236 215 H244 M267 215 V210"/>
+    <path d="M275 175 V180 M311 175 V180 M288 215 H298"/>
+    <path d="M318 175 H326 M352 175 H360 M318 215 H326 M352 215 H360"/>
+    <path d="M423 215 H432 M458 215 H467"/>
+    <path d="M470 175 H478.5 M503.5 175 H512 M486 215 H496"/>
+  </g>
+
+  <!-- Pure-Vector INVESTMENT & INSIGHTS Tagline (y: 240..253, centered at x=300) -->
+  <g transform="translate(5.5, 0)" fill="none" stroke="#D4AF6A" stroke-opacity="0.92" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- I -->
+    <path d="M135 240 V253"/>
+    <!-- N -->
+    <path d="M146.5 253 V240 L156.5 253 V240"/>
+    <!-- V -->
+    <path d="M163 240 L168 253 L173 240"/>
+    <!-- E -->
+    <path d="M188.5 240 H179.5 V253 H188.5 M179.5 246.5 H187"/>
+    <!-- S -->
+    <path d="M204.5 242 C203.5 240.3 201.5 239.8 199.5 240.1 C197.3 240.5 196.2 241.8 196.3 243.3 C196.5 245 198.3 245.6 200.5 246.2 C202.9 246.8 204.8 247.7 204.7 249.8 C204.5 251.9 202.5 253.1 200 253.1 C197.8 253.1 196.3 252 195.8 250.6"/>
+    <!-- T -->
+    <path d="M212.5 240 H222.5 M217.5 240 V253"/>
+    <!-- M -->
+    <path d="M229 253 V240 L234.5 248.5 L240 240 V253"/>
+    <!-- E -->
+    <path d="M255.5 240 H246.5 V253 H255.5 M246.5 246.5 H254"/>
+    <!-- N -->
+    <path d="M263 253 V240 L273 253 V240"/>
+    <!-- T -->
+    <path d="M279.5 240 H289.5 M284.5 240 V253"/>
+    <!-- & -->
+    <path d="M314.5 252.5 L306.8 244.6 C305.5 243.2 305.8 240.2 308.4 240 C310.7 239.8 311.8 241.8 310.4 243.6 L305.8 247.8 C304.2 249.3 304.8 252.9 308.1 253 C310.6 253 312.6 251.4 314.2 248.4"/>
+    <!-- I -->
+    <path d="M333 240 V253"/>
+    <!-- N -->
+    <path d="M344.5 253 V240 L354.5 253 V240"/>
+    <!-- S -->
+    <path d="M369.5 242 C368.5 240.3 366.5 239.8 364.5 240.1 C362.3 240.5 361.2 241.8 361.3 243.3 C361.5 245 363.3 245.6 365.5 246.2 C367.9 246.8 369.8 247.7 369.7 249.8 C369.5 251.9 367.5 253.1 365 253.1 C362.8 253.1 361.3 252 360.8 250.6"/>
+    <!-- I -->
+    <path d="M382.5 240 V253"/>
+    <!-- G -->
+    <path d="M403.5 242.5 C402.5 240.7 400.6 240 398.5 240 C395.3 240 393.5 242.7 393.5 246.5 C393.5 250.3 395.3 253 398.8 253 C401.4 253 403.5 251.7 403.8 249.4 V246.8 H399.2"/>
+    <!-- H -->
+    <path d="M411 240 V253 M421 240 V253 M411 246.5 H421"/>
+    <!-- T -->
+    <path d="M428 240 H438 M433 240 V253"/>
+    <!-- S -->
+    <path d="M453.5 242 C452.5 240.3 450.5 239.8 448.5 240.1 C446.3 240.5 445.2 241.8 445.3 243.3 C445.5 245 447.3 245.6 449.5 246.2 C451.9 246.8 453.8 247.7 453.7 249.8 C453.5 251.9 451.5 253.1 449 253.1 C446.8 253.1 445.3 252 444.8 250.6"/>
+  </g>
+</svg>

@@ -1,0 +1,484 @@
+/* Wealth Say — Official Black & Gold Editorial Design Tokens */
+
+:root {
+  /* Core Surfaces (Pure Obsidian Ink & Warm Charcoal) */
+  --ink: #0A0A0B;
+  --ink-deep: #070707;
+  --vignette-warm: #221d14;
+  --vignette-mid: #0d0c0b;
+  --surf: #141413;
+  --surf2: #1C1B18;
+  --card-top: #1a1814;
+  --card-bot: #0e0d0c;
+  --line: #3A3326;
+  --line-gold: rgba(212, 175, 106, 0.26);
+
+  /* Brand Golds (Primary Identity & All Positive / Up Metrics) */
+  --g: #D4AF6A;
+  --y: #F1DCA7;
+  --g2: #A8843F;
+  --g-btn-bot: #C9A45C;
+  --g-soft: rgba(212, 175, 106, 0.14);
+  --chart-tier-2: #BF9B57;
+  --chart-tier-3: #A88B52;
+  --chart-tier-4: #8E7748;
+
+  /* Editorial Ink & Warm Muted Neutrals */
+  --w: #F5EFE3;
+  --w2: #D9D0BF;
+  --w-soft: #D9D0BF;
+  --m: #A49A87;
+
+  /* Loss Red — Negative Deltas, Drawdown & Risk Warnings Only */
+  --r: #FF4D5E;
+  --r-bg: rgba(255, 77, 94, 0.12);
+  --r-soft: rgba(255, 77, 94, 0.14);
+  --r-line: rgba(255, 77, 94, 0.38);
+
+  /* Typography Stacks (100% Local Webfonts via assets/fonts/fonts.css) */
+  --font-head: 'Kanit', 'IBM Plex Sans Thai', sans-serif;
+  --font-body: 'IBM Plex Sans Thai', 'Kanit', sans-serif;
+  --font-brand: 'Cinzel', 'Noto Serif Thai', Georgia, serif;
+  --font-serif: 'Noto Serif Thai', 'IBM Plex Sans Thai', Georgia, serif;
+
+  /* Layout Rhythm & Elevation */
+  --container-max: 1200px;
+  --gutter: clamp(16px, 3vw, 32px);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.38);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.68);
+  --ease: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Z-Index Scale */
+  --z-header: 200;
+  --z-ticker: 180;
+  --z-overlay: 900;
+  --z-drawer: 950;
+  --z-modal: 1000;
+  --z-toast: 1200;
+}
+
+/* Base Reset & Overflow Safety */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  color-scheme: dark;
+  font-size: 16px;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
+  background-color: var(--ink);
+  color: var(--w);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: clip;
+  max-width: 100%;
+  background-color: var(--ink);
+  background-image: radial-gradient(
+    110% 72% at 50% 0%,
+    var(--vignette-warm) 0%,
+    var(--vignette-mid) 54%,
+    var(--ink-deep) 100%
+  );
+  background-attachment: fixed;
+  color: var(--w);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Ultra-Subtle Editorial Film Grain Overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+body.ws-scroll-locked {
+  overflow: hidden;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--y);
+  text-decoration: none;
+  transition: color var(--ease), border-color var(--ease);
+}
+
+a:hover {
+  color: var(--g);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-body);
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--g);
+  outline-offset: 2px;
+}
+
+/* Thai-Safe Typography Scale */
+h1,
+h2,
+h3,
+h4,
+.ws-h1,
+.ws-h2,
+.ws-h3 {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 800;
+  line-height: 1.24;
+  color: var(--w);
+  overflow-wrap: anywhere;
+  letter-spacing: -0.01em;
+}
+
+h1,
+.ws-h1 {
+  font-size: clamp(1.9rem, 3.8vw, 3.15rem);
+  line-height: 1.24;
+  color: var(--w);
+}
+
+h2,
+.ws-h2 {
+  font-size: clamp(1.38rem, 2.3vw, 1.95rem);
+  line-height: 1.26;
+  color: var(--w);
+}
+
+h3,
+.ws-h3 {
+  font-size: clamp(1.1rem, 1.6vw, 1.32rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--y);
+}
+
+p {
+  margin: 0 0 1rem;
+  line-height: 1.68;
+  color: var(--w-soft);
+  overflow-wrap: anywhere;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+.ws-prose {
+  max-width: 68ch;
+}
+
+.ws-serif {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.32;
+}
+
+.ws-kicker {
+  display: inline-block;
+  font-family: var(--font-brand);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--g);
+  line-height: 1.4;
+}
+
+.ws-muted {
+  color: var(--m);
+}
+
+.ws-champagne {
+  color: var(--y);
+}
+
+.ws-gold {
+  color: var(--g);
+}
+
+.ws-num {
+  font-family: var(--font-head);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.22;
+}
+
+/* Semantic Metric Colors (Gold for Positive/Up, Loss Red for Negative/Down) */
+.ws-up,
+.is-up,
+.tone-gold {
+  color: var(--g);
+}
+
+.ws-down,
+.is-down,
+.tone-loss {
+  color: var(--r);
+}
+
+/* Editorial Gold Hairline Dividers */
+.ws-rule {
+  display: block;
+  width: 100%;
+  height: 1px;
+  border: 0;
+  margin: 16px 0;
+  background: linear-gradient(90deg, transparent, var(--g), transparent);
+}
+
+.ws-rule-left {
+  display: block;
+  width: 96px;
+  height: 1px;
+  border: 0;
+  margin: 14px 0 18px;
+  background: linear-gradient(90deg, var(--g), rgba(212, 175, 106, 0.15) 80%, transparent);
+}
+
+.ws-rule-strong {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border: 0;
+  margin: 20px 0;
+  background: linear-gradient(90deg, transparent, var(--y), var(--g), transparent);
+}
+
+/* Container & Grid Primitives */
+.ws-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.ws-section {
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(28px, 4.5vw, 56px);
+}
+
+.ws-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.ws-grid > *,
+.ws-row > * {
+  min-width: 0;
+}
+
+.ws-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ws-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ws-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ws-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.ws-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ws-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 1024px) {
+  .ws-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ws-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .ws-grid-2,
+  .ws-grid-3,
+  .ws-grid-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Global Black & Gold Form Controls (Range Sliders, Checkboxes, Radios) */
+.ws-range-slider,
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  accent-color: var(--g);
+  cursor: pointer;
+}
+
+.ws-range-slider:focus-visible,
+input[type="range"]:focus-visible {
+  outline: 2px solid var(--y);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.ws-range-slider::-webkit-slider-runnable-track,
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.ws-range-slider::-webkit-slider-thumb,
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--y), var(--g-btn-bot));
+  border: 2px solid var(--ink);
+  box-shadow: 0 0 0 1px var(--g);
+  cursor: pointer;
+}
+
+.ws-range-slider::-moz-range-track,
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.ws-range-slider::-moz-range-thumb,
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--y), var(--g-btn-bot));
+  border: 2px solid var(--ink);
+  box-shadow: 0 0 0 1px var(--g);
+  cursor: pointer;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--g);
+  cursor: pointer;
+}
+
+input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  border: 1.5px solid var(--g2);
+  background: var(--surf);
+  display: inline-grid;
+  place-content: center;
+  vertical-align: middle;
+  transition: background-color var(--ease), border-color var(--ease);
+}
+
+input[type="checkbox"]::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  transform: scale(0);
+  transition: transform 120ms ease-in-out;
+  box-shadow: inset 1em 1em var(--ink);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+input[type="checkbox"]:checked {
+  background: linear-gradient(180deg, var(--y), var(--g-btn-bot));
+  border-color: var(--g);
+}
+
+input[type="checkbox"]:checked::before {
+  transform: scale(1);
+}
+
+input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--y);
+  outline-offset: 2px;
+}
+

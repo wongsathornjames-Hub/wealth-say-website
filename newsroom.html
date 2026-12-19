@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A1 Newsroom &amp; Case Studies — Wealth Say</title>
+  <meta name="description" content="สรุปข่าวการเงินโลก Global-6 วันละ 3 รอบ (08:00 / 16:00 / 20:00 น.) ตัวชี้วัด Quant พร้อมคลังเคสศึกษาสไตล์ลงทุนแมนและควิซประจำวัน" />
+  <link rel="icon" type="image/svg+xml" href="./assets/brand/ws_emblem.svg" />
+  <link rel="stylesheet" href="./assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="./assets/css/ws-tokens.css" />
+  <link rel="stylesheet" href="./assets/css/ws-components.css" />
+  <link rel="stylesheet" href="./assets/css/ws-newsroom.css" />
+</head>
+<body>
+  <header id="ws-header"></header>
+  <div id="ws-ticker-bar"></div>
+
+  <main id="ws-main">
+    <section class="ws-section" style="padding-bottom:24px;">
+      <div class="ws-container">
+        <span class="ws-kicker">A1 GLOBAL NEWSROOM · 3 SESSIONS DAILY</span>
+        <hr class="ws-rule-left" />
+        <h1>ห้องข่าว A1 Radar &amp; คลังเคสศึกษา</h1>
+        <p class="ws-hero-lead" style="margin-top:12px;">
+          อัปเดตข่าวเศรษฐกิจโลก 6 เสาหลัก (หุ้นสหรัฐฯ · หุ้นจีน/ฮ่องกง · ทองคำโลกและทองแท่งไทย · AI &amp; Tech · น้ำมันโลก · คริปโต)
+          พร้อมตัวชี้วัดเชิงปริมาณ ควิซประจำวัน และบทวิเคราะห์ที่ทดลองแทนค่าได้จริง
+        </p>
+        <div class="ws-row" style="margin-top:14px;">
+          <span class="ws-badge ws-badge-gold">ข้อมูล ณ 18 ธ.ค. 2026</span>
+          <span class="ws-badge ws-badge-hypo">สถานการณ์สมมติ · ภาพประกอบเป็นกราฟิก ไม่ใช่ภาพบุคคลจริง</span>
+          <span class="ws-badge ws-badge-disc">ไม่ใช่คำแนะนำการลงทุน</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="ws-section" style="padding-top:12px;">
+      <div class="ws-container">
+        <div id="ws-a1-session-tabs" aria-label="เลือกรอบเวลา A1 Radar"></div>
+        <div id="ws-a1-radar"></div>
+      </div>
+    </section>
+
+    <div class="ws-container"><hr class="ws-rule" /></div>
+
+    <section class="ws-section">
+      <div class="ws-container">
+        <div id="ws-quant-strip"></div>
+      </div>
+    </section>
+
+    <section class="ws-section" style="padding-top:0;">
+      <div class="ws-container">
+        <div id="ws-daily-quiz"></div>
+      </div>
+    </section>
+
+    <div class="ws-container"><hr class="ws-rule" /></div>
+
+    <section class="ws-section" id="cases">
+      <div class="ws-container">
+        <div class="ws-section-head">
+          <div>
+            <span class="ws-kicker">DEEP CASE STUDIES · 30S / DEEP</span>
+            <h2 class="ws-h2" style="margin-top:6px;">คลังเคสศึกษาเชิงลึก 5 เรื่องเด่น</h2>
+          </div>
+          <span class="ws-badge ws-badge-hypo">คลิกเลือกเรื่องเพื่อเปิดอ่านและทดลองสไลเดอร์</span>
+        </div>
+        <div id="ws-case-filters" role="tablist" aria-label="กรองหมวดเคสศึกษา"></div>
+        <div id="ws-case-grid" class="ws-case-grid"></div>
+      </div>
+    </section>
+
+    <section class="ws-section" style="padding-top:0;">
+      <div class="ws-container">
+        <div id="ws-article-reader"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="ws-footer"></footer>
+  <script type="module" src="./assets/js/pages/page-newsroom.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+/* Wealth Say — Playbook Store, Legal Affiliate Hub & Corporate Partner Media Kit */
+
+.ws-store-reco-banner {
+  background: linear-gradient(165deg, rgba(212, 175, 106, 0.14), var(--card-bot));
+  border: 1px solid var(--g);
+  border-radius: var(--radius-lg);
+  padding: clamp(18px, 2.6vw, 26px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.ws-sku-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ws-sku-card {
+  background: linear-gradient(165deg, var(--card-top), var(--card-bot));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  transition: border-color var(--ease), transform var(--ease);
+}
+
+.ws-sku-card:hover {
+  border-color: var(--g2);
+  transform: translateY(-2px);
+}
+
+.ws-sku-card.is-highlighted {
+  border-color: var(--g);
+  box-shadow: 0 0 0 1px var(--g), 0 16px 36px rgba(0, 0, 0, 0.48);
+  background: linear-gradient(165deg, rgba(212, 175, 106, 0.14), var(--card-bot));
+}
+
+.ws-sku-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ws-sku-price {
+  font-family: var(--font-head);
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: var(--y);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.ws-sku-orig {
+  font-family: var(--font-head);
+  font-size: 0.92rem;
+  color: var(--m);
+  text-decoration: line-through;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Affiliates */
+.ws-aff-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ws-aff-card {
+  background: linear-gradient(165deg, var(--card-top), var(--card-bot));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* Partner Media Kit */
+.ws-est-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.ws-est-output {
+  background: var(--ink);
+  border: 1px solid var(--line-gold);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  display: grid;
+  gap: 12px;
+}
+
+.ws-est-big {
+  font-family: var(--font-head);
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+  font-weight: 900;
+  color: var(--y);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.ws-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ws-preview-card {
+  background: linear-gradient(165deg, var(--card-top), var(--card-bot));
+  border: 1px solid var(--line-gold);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ws-form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ws-curr-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  color: var(--w-soft);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 1024px) {
+  .ws-sku-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ws-est-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .ws-sku-grid,
+  .ws-aff-grid,
+  .ws-preview-grid,
+  .ws-form-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

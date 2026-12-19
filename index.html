@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wealth Say — Interactive Newsroom &amp; Playable Wealth Lab</title>
+  <meta name="description" content="Wealth Say · Investment &amp; Insights — ข่าวการเงินโลก Global-6 บทวิเคราะห์เชิงระบบ เกมจำลองชีวิต และสนามฝึกวินัยการลงทุน" />
+  <link rel="icon" type="image/svg+xml" href="./assets/brand/ws_emblem.svg" />
+  <link rel="stylesheet" href="./assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="./assets/css/ws-tokens.css" />
+  <link rel="stylesheet" href="./assets/css/ws-components.css" />
+  <link rel="stylesheet" href="./assets/css/ws-newsroom.css" />
+</head>
+<body>
+  <header id="ws-header"></header>
+  <div id="ws-ticker-bar"></div>
+
+  <main id="ws-main">
+    <!-- Asymmetric 2-Column Editorial Hero -->
+    <section class="ws-hero">
+      <div class="ws-container">
+        <div class="ws-hero-grid">
+          <div>
+            <span class="ws-kicker">WEALTH SAY · INTERACTIVE NEWSROOM &amp; WEALTH LAB</span>
+            <hr class="ws-rule-left" />
+            <h1>อ่านข่าวโลกให้ขาด ฝึกวินัยการเงินให้จริง</h1>
+            <p class="ws-hero-lead">
+              สื่อเศรษฐกิจและการลงทุนระดับโลก <strong>Global-6</strong> ที่รวมความเฉียบคมสไตล์ Newsroom
+              เข้ากับเกมจำลองชีวิตและสนามฝึกวินัยความเสี่ยง เพื่อให้คุณตัดสินใจด้วยข้อมูลจริงก่อนลงสนาม
+            </p>
+            <div class="ws-row">
+              <a class="ws-btn ws-btn-gold" href="./rpg.html">เล่น Salary-to-Freedom RPG</a>
+              <a class="ws-btn ws-btn-outline" href="./newsroom.html">เข้าสู่ A1 Newsroom</a>
+              <button type="button" class="ws-btn ws-btn-ghost" data-open-lead>รับสรุปข่าว A1 Daily Brief</button>
+            </div>
+            <div class="ws-hero-meta">
+              <span class="ws-badge ws-badge-gold">Global-6 · ข้อมูล ณ 18 ธ.ค. 2026</span>
+              <span class="ws-badge ws-badge-hypo">สถานการณ์สมมติ</span>
+              <span class="ws-badge ws-badge-disc">ไม่ใช่คำแนะนำการลงทุน</span>
+            </div>
+          </div>
+
+          <div class="ws-frame-double">
+            <div class="ws-spotlight-body">
+              <img class="ws-spotlight-lockup" src="./assets/brand/ws_lockup.svg" width="600" height="284" alt="WEALTH SAY · Investment &amp; Insights" />
+              <p class="ws-serif" style="font-size:0.98rem;color:var(--w);margin:0;max-width:34ch;">
+                “วินัยเชิงระบบและการคุมความเสี่ยง สำคัญกว่าการคาดเดาตลาดในระยะสั้น”
+              </p>
+              <div class="ws-spotlight-stats" aria-label="สถานะความคืบหน้าของคุณ">
+                <div class="ws-spotlight-stat">
+                  <span class="ws-spotlight-stat-val" id="ws-spot-iq">0 IQ</span>
+                  <span class="ws-spotlight-stat-lbl">Wealth IQ</span>
+                </div>
+                <div class="ws-spotlight-stat">
+                  <span class="ws-spotlight-stat-val" id="ws-spot-streak">0 วัน</span>
+                  <span class="ws-spotlight-stat-lbl">Daily Streak</span>
+                </div>
+                <div class="ws-spotlight-stat">
+                  <span class="ws-spotlight-stat-val" id="ws-spot-rank">มือใหม่ตั้งไข่</span>
+                  <span class="ws-spotlight-stat-lbl">แรงก์ปัจจุบัน</span>
+                </div>
+              </div>
+              <div class="ws-row" style="justify-content:center;margin-top:4px;">
+                <button type="button" id="ws-home-profile-btn" class="ws-btn ws-btn-outline ws-btn-sm">เปิดโปรไฟล์ / รีเซ็ต</button>
+                <button type="button" id="ws-home-share-btn" class="ws-btn ws-btn-ghost ws-btn-sm">การ์ดแชร์ PNG 1080×1350</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ws-container"><hr class="ws-rule" /></div>
+
+    <!-- 50/50 Core Experience: Editorial Newsroom vs Playable Wealth Lab -->
+    <section class="ws-section" aria-label="Editorial Newsroom และ Playable Wealth Lab">
+      <div class="ws-container">
+        <div class="ws-split-50">
+          <!-- Left 50%: Editorial Newsroom -->
+          <div class="ws-home-panel">
+            <div class="ws-eyebrow-row" style="margin-bottom:0;">
+              <div>
+                <span class="ws-kicker">50% · EDITORIAL NEWSROOM</span>
+                <h2 class="ws-h2" style="margin-top:6px;">A1 Global Pulse วันนี้</h2>
+              </div>
+              <a class="ws-data-link" href="./newsroom.html">ดูทั้ง 3 รอบ →</a>
+            </div>
+            <div id="ws-home-pulse" class="ws-home-list"></div>
+            <hr class="ws-rule" style="margin:6px 0;" />
+            <span class="ws-kicker">DEEP CASE STUDIES</span>
+            <div id="ws-home-cases" class="ws-home-list"></div>
+          </div>
+
+          <!-- Right 50%: Playable Wealth Lab -->
+          <div class="ws-home-panel">
+            <div class="ws-eyebrow-row" style="margin-bottom:0;">
+              <div>
+                <span class="ws-kicker">50% · PLAYABLE WEALTH LAB</span>
+                <h2 class="ws-h2" style="margin-top:6px;">ฝึกตัดสินใจผ่านเกมจริง</h2>
+              </div>
+              <span class="ws-badge ws-badge-hypo">สถานการณ์สมมติ</span>
+            </div>
+
+            <div class="ws-stack" style="gap:14px;">
+              <article class="ws-card ws-card-compact ws-stack">
+                <span class="ws-zone-tag">FLAGSHIP GAME 1 · ชีวิตมนุษย์เงินเดือน</span>
+                <h3 class="ws-h3">Salary-to-Freedom RPG</h3>
+                <p style="font-size:0.88rem;">เลือก 3 เส้นทางชีวิต (เงินเดือน 18k · เริ่มใหม่จาก 0 · ฟรีแลนซ์ 25k) คุมเงินสำรอง รายได้ พอร์ต และความเครียด 3–10 ปี</p>
+                <div><a class="ws-btn ws-btn-gold ws-btn-sm" href="./rpg.html">เริ่มเล่น Salary RPG</a></div>
+              </article>
+
+              <article class="ws-card ws-card-compact ws-stack">
+                <span class="ws-zone-tag">FLAGSHIP GAME 2 · วินัยเชิงระบบ</span>
+                <h3 class="ws-h3">Market Crisis &amp; Quant Arena</h3>
+                <p style="font-size:0.88rem;">ฝ่า 4 วิกฤตจริงแบบปิดปี เทียบ Drawdown และวินัยเชิงระบบกับ Jim Simons และ Turtle Traders</p>
+                <div><a class="ws-btn ws-btn-outline ws-btn-sm" href="./crisis.html">เข้าสู่ Crisis Arena</a></div>
+              </article>
+
+              <article class="ws-card ws-card-compact ws-stack">
+                <span class="ws-zone-tag">DAILY RETENTION · +90 IQ</span>
+                <h3 class="ws-h3">Daily A1 Macro Quiz &amp; ศัพท์ Quant</h3>
+                <p style="font-size:0.88rem;">ทำควิซ 3 ข้อประจำวันอิงข่าวโลก สะสมสตรีคและรับการ์ดดำ-ทองสำหรับแชร์โซเชียล</p>
+                <div><a class="ws-btn ws-btn-ghost ws-btn-sm" href="./newsroom.html#ws-daily-quiz">ทำควิซวันนี้</a></div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content Drop Showcase (Short Video 9:16, Carousel, Deep Article) -->
+    <section class="ws-section" style="padding-top:0;" aria-labelledby="ws-drop-heading">
+      <div class="ws-container">
+        <div class="ws-section-head">
+          <div>
+            <span class="ws-kicker">CONTENT DROP ECOSYSTEM</span>
+            <h2 id="ws-drop-heading" class="ws-h2" style="margin-top:6px;">ต่อยอดจาก Short Video / Carousel สู่เว็บจริง</h2>
+          </div>
+          <span class="ws-badge ws-badge-hypo">ภาพประกอบเป็นกราฟิก ไม่ใช่ภาพบุคคลจริง</span>
+        </div>
+
+        <div class="ws-grid-3">
+          <article class="ws-drop-card">
+            <div class="ws-drop-visual">
+              <span class="ws-zone-tag">SHORT VIDEO · 9:16 REELS / TIKTOK</span>
+              <div class="ws-drop-big-num">11 วัน</div>
+              <div class="ws-drop-caption">NVDA จาก $186.64 → ร่วงเกือบ 33% → ฟื้น +31.48% หลังข่าวลาออก</div>
+            </div>
+            <h3 class="ws-h3">Drop #1: กรณีศึกษา Jensen Huang</h3>
+            <p style="font-size:0.88rem;">รับชมสรุปสั้นแล้วมากดสไลเดอร์คำนวณความเสี่ยงกระจุกตัวในบทความฉบับเต็ม</p>
+            <div style="margin-top:auto;">
+              <a class="ws-btn ws-btn-ghost ws-btn-sm" href="./newsroom.html?slug=jensen-huang-11-day-comeback#ws-article-reader">อ่านฉบับเต็ม</a>
+            </div>
+          </article>
+
+          <article class="ws-drop-card">
+            <div class="ws-drop-visual">
+              <span class="ws-zone-tag">CAROUSEL · 9 SLIDES BLACK &amp; GOLD</span>
+              <div class="ws-drop-big-num">20 / 55 วัน</div>
+              <div class="ws-drop-caption">กฎเชิงกล Breakout + ATR (N) + ตัดขาดทุน 2N ของ Turtle Traders</div>
+            </div>
+            <h3 class="ws-h3">สไลด์ชุด: วินัยที่สอนกันได้</h3>
+            <p style="font-size:0.88rem;">เปลี่ยนบทเรียนจากสไลด์ 9 หน้าให้เป็นสนามทดลองจริงใน Market Crisis Arena</p>
+            <div style="margin-top:auto;">
+              <a class="ws-btn ws-btn-ghost ws-btn-sm" href="./newsroom.html?slug=turtle-traders-mechanical-rules#ws-article-reader">เปิดกรณีศึกษา</a>
+            </div>
+          </article>
+
+          <article class="ws-drop-card">
+            <div class="ws-drop-visual">
+              <span class="ws-zone-tag">GLOBAL-6 SNAPSHOT · THAI GOLD</span>
+              <div class="ws-drop-big-num">59,150 ฿</div>
+              <div class="ws-drop-caption">ทองคำแท่ง 96.5% (-250 บาท) คู่ XAUUSD $3,654.80/oz ณ 18 ธ.ค. 2026</div>
+            </div>
+            <h3 class="ws-h3">บทความวิเคราะห์ Macro &amp; ทองคำ</h3>
+            <p style="font-size:0.88rem;">อ่านความเชื่อมโยงระหว่าง US10Y 4.90%–4.99%, DXY และราคาทองคำในไทย</p>
+            <div style="margin-top:auto;">
+              <a class="ws-btn ws-btn-ghost ws-btn-sm" href="./newsroom.html?slug=gold-regime-real-yields#ws-article-reader">อ่านบทวิเคราะห์</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="ws-container"><hr class="ws-rule" /></div>
+
+    <!-- Hybrid 3-Engine Monetization Strip -->
+    <section class="ws-section" aria-labelledby="ws-funnel-heading">
+      <div class="ws-container">
+        <div class="ws-section-head">
+          <div>
+            <span class="ws-kicker">HYBRID 3-ENGINE MONETIZATION</span>
+            <h2 id="ws-funnel-heading" class="ws-h2" style="margin-top:6px;">คลังเครื่องมือ พันธมิตร และผู้สนับสนุนองค์กร</h2>
+          </div>
+          <span class="ws-badge ws-badge-disc">ไม่ใช่คำแนะนำการลงทุน</span>
+        </div>
+
+        <div class="ws-grid-3">
+          <article id="ws-home-reco" class="ws-card ws-stack"></article>
+
+          <article class="ws-card ws-stack">
+            <span class="ws-kicker">LEGAL AFFILIATE &amp; STORE</span>
+            <div style="font-weight:700;color:var(--w);font-size:1.04rem;">Playbook Store &amp; แพลตฟอร์มถูกกฎหมาย</div>
+            <p style="font-size:0.86rem;color:var(--m);margin:0;">รวมเทมเพลต Notion/Sheets ราคา ฿199–฿990 และลิงก์พันธมิตรเครื่องมือ Global-6 พร้อมคำเตือนครบ</p>
+            <div style="margin-top:auto;">
+              <a class="ws-btn ws-btn-gold ws-btn-sm" href="./store.html">เข้าสู่ Playbook Store</a>
+            </div>
+          </article>
+
+          <article class="ws-card ws-stack">
+            <span class="ws-kicker">CORPORATE MEDIA KIT</span>
+            <div style="font-weight:700;color:var(--w);font-size:1.04rem;">ร่วมงานกับ Wealth Say (B2B Sponsor)</div>
+            <p style="font-size:0.86rem;color:var(--m);margin:0;">ดูประมาณการงบโฆษณา ตัวอย่าง Sponsored Insight และ Branded Game Challenge สำหรับองค์กร</p>
+            <div style="margin-top:auto;">
+              <a class="ws-btn ws-btn-outline ws-btn-sm" href="./partner.html">ดู Media Kit &amp; Estimator</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="ws-footer"></footer>
+  <script type="module" src="./assets/js/pages/page-home.js"></script>
+</body>
+</html>

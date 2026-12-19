@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salary-to-Freedom RPG — Wealth Say</title>
+  <meta name="description" content="เกมจำลองการเงินมนุษย์เงินเดือนและผู้เริ่มต้นใหม่ 3 เส้นทางชีวิต ฝึกคุมเงินสำรอง รายได้ พอร์ต Global-6 และความเครียด" />
+  <link rel="icon" type="image/svg+xml" href="./assets/brand/ws_emblem.svg" />
+  <link rel="stylesheet" href="./assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="./assets/css/ws-tokens.css" />
+  <link rel="stylesheet" href="./assets/css/ws-components.css" />
+  <link rel="stylesheet" href="./assets/css/ws-rpg.css" />
+</head>
+<body>
+  <header id="ws-header"></header>
+  <div id="ws-ticker-bar"></div>
+
+  <main id="ws-main">
+    <section class="ws-section" style="padding-bottom:20px;">
+      <div class="ws-container">
+        <span class="ws-kicker">FLAGSHIP GAME 1 · PLAYABLE WEALTH LAB</span>
+        <hr class="ws-rule-left" />
+        <h1>Salary-to-Freedom RPG: เกมจำลองเส้นทางชีวิต</h1>
+        <p class="ws-hero-lead" style="margin-top:12px;">
+          ทดลองบริหารกระแสเงินสด เงินสำรองฉุกเฉิน หนี้สิน พอร์ตสะสม Global-6 และความเครียดผ่านเหตุการณ์จำลองรายไตรมาส
+          พร้อมรับบทวิเคราะห์จุดพัฒนาและจับคู่ Playbook ที่เหมาะกับคุณ
+        </p>
+        <div class="ws-row" style="margin-top:14px;">
+          <span class="ws-badge ws-badge-hypo">สถานการณ์สมมติ</span>
+          <span class="ws-badge ws-badge-gold">ภาพประกอบเป็นกราฟิก ไม่ใช่ภาพบุคคลจริง</span>
+          <span class="ws-badge ws-badge-disc">ไม่ใช่คำแนะนำการลงทุน</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="ws-section" style="padding-top:8px;">
+      <div class="ws-container">
+        <div id="ws-rpg-root">
+          <div id="ws-rpg-setup"></div>
+
+          <div id="ws-rpg-stage" class="ws-stack" hidden>
+            <div id="ws-rpg-gauges" class="ws-rpg-gauges-grid"></div>
+            <div id="ws-rpg-event-banner" class="ws-rpg-event-banner"></div>
+            <div id="ws-rpg-actions" class="ws-rpg-actions-grid"></div>
+          </div>
+
+          <div id="ws-rpg-result" class="ws-card ws-stack" hidden>
+            <div id="ws-rpg-result-body" class="ws-stack"></div>
+            <div class="ws-row">
+              <button type="button" id="ws-rpg-share-btn" class="ws-btn ws-btn-gold">แชร์การ์ดสรุปผล PNG 1080×1350</button>
+              <button type="button" class="ws-btn ws-btn-outline" data-rpg-restart>เล่นใหม่อีกครั้ง</button>
+            </div>
+          </div>
+
+          <div id="ws-rpg-event-log" class="ws-rpg-log" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="ws-footer"></footer>
+  <script type="module" src="./assets/js/pages/page-rpg.js"></script>
+</body>
+</html>

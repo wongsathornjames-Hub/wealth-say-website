@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Market Crisis &amp; Quant Discipline Arena — Wealth Say</title>
+  <meta name="description" content="สนามฝึกคุม Drawdown และวินัยเชิงระบบผ่าน 4 วิกฤตตลาดจริงแบบปิดปี เทียบแนวคิด Jim Simons และ Turtle Traders" />
+  <link rel="icon" type="image/svg+xml" href="./assets/brand/ws_emblem.svg" />
+  <link rel="stylesheet" href="./assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="./assets/css/ws-tokens.css" />
+  <link rel="stylesheet" href="./assets/css/ws-components.css" />
+  <link rel="stylesheet" href="./assets/css/ws-crisis.css" />
+</head>
+<body>
+  <header id="ws-header"></header>
+  <div id="ws-ticker-bar"></div>
+
+  <main id="ws-main">
+    <section class="ws-section" style="padding-bottom:20px;">
+      <div class="ws-container">
+        <span class="ws-kicker">FLAGSHIP GAME 2 · QUANT DISCIPLINE ARENA</span>
+        <hr class="ws-rule-left" />
+        <h1>Market Crisis &amp; Quant Discipline Arena</h1>
+        <p class="ws-hero-lead" style="margin-top:12px;">
+          ทดสอบการคุมความเสี่ยงในสถานการณ์ผันผวนแบบปิดปีจริง 4 รูปแบบ เพื่อเรียนรู้ว่าการอยู่รอดจาก Drawdown
+          และทำตามกฎเชิงระบบสำคัญกว่าการคาดเดาตลาด
+        </p>
+        <div class="ws-row" style="margin-top:14px;">
+          <span class="ws-badge ws-badge-hypo">สถานการณ์สมมติ · ปิดปีจริงก่อนเฉลย</span>
+          <span class="ws-badge ws-badge-gold">ภาพประกอบเป็นกราฟิก ไม่ใช่ภาพบุคคลจริง</span>
+          <span class="ws-badge ws-badge-disc">ไม่ใช่คำแนะนำการลงทุน</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="ws-section" style="padding-top:8px;">
+      <div class="ws-container">
+        <div id="ws-crisis-root">
+          <div id="ws-crisis-setup"></div>
+
+          <div id="ws-crisis-arena" hidden></div>
+
+          <div id="ws-crisis-result" class="ws-card ws-stack" hidden>
+            <div id="ws-crisis-result-head" class="ws-stack"></div>
+            <div id="ws-crisis-chart" class="ws-crisis-chart-box"></div>
+            <div id="ws-crisis-benchmark"></div>
+            <div class="ws-row">
+              <button type="button" id="ws-crisis-share-btn" class="ws-btn ws-btn-gold">แชร์การ์ดผลวิกฤต PNG 1080×1350</button>
+              <button type="button" class="ws-btn ws-btn-outline" data-crisis-restart>เลือกวิกฤตอื่น / เล่นใหม่</button>
+            </div>
+            <p class="ws-muted" style="font-size:0.82rem;margin:0;">สถานการณ์สมมติเพื่อการศึกษา · ไม่ใช่คำแนะนำการลงทุน</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="ws-footer"></footer>
+  <script type="module" src="./assets/js/pages/page-crisis.js"></script>
+</body>
+</html>

@@ -1,0 +1,688 @@
+/* Wealth Say — Newsroom, A1 3-Session Radar, Daily Quiz, Case Studies & 50/50 Home Hub */
+
+/* ---------- Shared Section Helpers ---------- */
+.ws-split-50 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 32px);
+  align-items: stretch;
+}
+
+.ws-eyebrow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.ws-data-link {
+  color: var(--y);
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ws-data-link:hover {
+  color: var(--g);
+}
+
+/* ---------- Home 50/50 Lab & Editorial Panels ---------- */
+.ws-home-panel {
+  background: linear-gradient(165deg, var(--card-top) 0%, var(--card-bot) 100%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 2.6vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.ws-home-list {
+  display: grid;
+  gap: 12px;
+}
+
+.ws-home-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(58, 51, 38, 0.72);
+  min-width: 0;
+}
+
+.ws-home-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.ws-home-item-title {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 0.98rem;
+  line-height: 1.38;
+  color: var(--w);
+}
+
+.ws-home-item-meta {
+  font-size: 0.82rem;
+  color: var(--m);
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+.ws-home-item-delta {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+/* ---------- Content Drop Showcase (9:16 Video, Carousel, Article) ---------- */
+.ws-drop-card {
+  background: linear-gradient(165deg, var(--card-top), var(--card-bot));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ws-drop-visual {
+  border-radius: var(--radius-md);
+  background: radial-gradient(95% 90% at 50% 20%, rgba(212, 175, 106, 0.16), var(--ink) 78%);
+  border: 1px solid var(--line-gold);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 168px;
+}
+
+.ws-drop-big-num {
+  font-family: var(--font-head);
+  font-size: clamp(1.85rem, 3vw, 2.35rem);
+  font-weight: 900;
+  line-height: 1.18;
+  color: var(--y);
+  font-variant-numeric: tabular-nums;
+}
+
+.ws-drop-caption {
+  font-size: 0.8rem;
+  color: var(--m);
+  line-height: 1.5;
+}
+
+/* ---------- A1 Radar Session Tabs & 4 Zones ---------- */
+#ws-a1-session-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.ws-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--surf);
+  color: var(--w-soft);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: border-color var(--ease), background-color var(--ease), color var(--ease);
+}
+
+.ws-tab-btn:hover {
+  border-color: var(--g2);
+  color: var(--y);
+}
+
+.ws-tab-btn.is-active,
+.ws-tab-btn[aria-selected="true"],
+.ws-tab-btn[aria-pressed="true"] {
+  background: linear-gradient(180deg, var(--y), var(--g-btn-bot));
+  border-color: var(--g);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.ws-zone-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ws-zone-card {
+  background: linear-gradient(165deg, var(--card-top), var(--card-bot));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ws-zone-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.ws-zone-list li {
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(58, 51, 38, 0.65);
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--w-soft);
+}
+
+.ws-zone-list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.ws-zone-tag {
+  font-family: var(--font-brand);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--g);
+  text-transform: uppercase;
+}
+
+.ws-alert-sev-high {
+  color: var(--r);
+  font-weight: 700;
+}
+
+.ws-alert-sev-watch {
+  color: var(--y);
+  font-weight: 700;
+}
+
+.ws-pulse-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ws-pulse-sym {
+  font-weight: 700;
+  color: var(--w);
+}
+
+.ws-pulse-val {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ws-pulse-note {
+  font-size: 0.82rem;
+  color: var(--m);
+  margin-top: 3px;
+  line-height: 1.5;
+}
+
+/* ---------- Quant Metrics Strip & 1-Click Glossary ---------- */
+.ws-quant-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ws-quant-btn {
+  text-align: left;
+  width: 100%;
+  background: var(--surf);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color var(--ease), background-color var(--ease);
+  min-width: 0;
+}
+
+.ws-quant-btn:hover {
+  border-color: var(--g);
+  background: var(--surf2);
+}
+
+.ws-quant-term {
+  font-family: var(--font-brand);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--g);
+  line-height: 1.4;
+}
+
+.ws-quant-val {
+  font-family: var(--font-head);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--w);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.28;
+}
+
+.ws-quant-hint {
+  font-size: 0.8rem;
+  color: var(--m);
+  line-height: 1.5;
+}
+
+.ws-quant-pending {
+  color: var(--y);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+/* ---------- Daily 3-Question Macro Quiz ---------- */
+.ws-quiz-card {
+  background: linear-gradient(165deg, var(--card-top), var(--card-bot));
+  border: 1px solid var(--line-gold);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 3vw, 30px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ws-quiz-fieldset {
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: 16px 0 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.ws-quiz-legend {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.42;
+  color: var(--w);
+  margin-bottom: 6px;
+}
+
+.ws-quiz-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surf);
+  cursor: pointer;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--w-soft);
+  transition: border-color var(--ease), background-color var(--ease);
+}
+
+.ws-quiz-option:hover {
+  border-color: var(--g2);
+  background: var(--surf2);
+}
+
+.ws-quiz-option input[type="radio"] {
+  accent-color: var(--g);
+  margin-top: 4px;
+  flex: 0 0 auto;
+}
+
+.ws-quiz-option.is-correct {
+  border-color: var(--g);
+  background: rgba(212, 175, 106, 0.14);
+  color: var(--y);
+}
+
+.ws-quiz-option.is-wrong {
+  border-color: var(--r-line);
+  background: var(--r-soft);
+  color: var(--r);
+}
+
+.ws-quiz-feedback {
+  padding: 12px 14px;
+  border-left: 3px solid var(--g);
+  background: rgba(212, 175, 106, 0.08);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--w-soft);
+}
+
+.ws-quiz-result-box {
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--g2);
+  background: rgba(212, 175, 106, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ws-quiz-score {
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--y);
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Case Study Filters & Grid ---------- */
+#ws-case-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.ws-case-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ws-case-card {
+  background: linear-gradient(165deg, var(--card-top), var(--card-bot));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color var(--ease), transform var(--ease);
+  min-width: 0;
+}
+
+.ws-case-card:hover {
+  border-color: var(--g);
+  transform: translateY(-2px);
+}
+
+.ws-case-card.is-selected {
+  border-color: var(--g);
+  box-shadow: 0 0 0 1px var(--g);
+}
+
+.ws-case-card-title {
+  font-family: var(--font-head);
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--w);
+}
+
+.ws-case-card-summary {
+  font-size: 0.88rem;
+  line-height: 1.62;
+  color: var(--m);
+}
+
+.ws-case-card-foot {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--y);
+  font-weight: 600;
+}
+
+/* ---------- Interactive Article Reader & Inline Lab ---------- */
+.ws-reader-shell {
+  background: linear-gradient(165deg, var(--card-top), var(--card-bot));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(22px, 3.2vw, 38px);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.ws-reader-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+}
+
+#ws-mode-toggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 4px;
+  background: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+}
+
+.ws-mode-btn {
+  min-height: 40px;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  border: 0;
+  background: transparent;
+  color: var(--m);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color var(--ease), color var(--ease);
+}
+
+.ws-mode-btn.is-active,
+.ws-mode-btn[aria-pressed="true"] {
+  background: var(--g);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.ws-reader-body {
+  display: grid;
+  gap: 18px;
+  max-width: 72ch;
+}
+
+.ws-reader-lead {
+  font-family: var(--font-serif);
+  font-size: clamp(1.06rem, 1.5vw, 1.2rem);
+  line-height: 1.65;
+  color: var(--y);
+  padding-left: 16px;
+  border-left: 3px solid var(--g);
+}
+
+.ws-reader-section h3 {
+  font-family: var(--font-head);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--w);
+  margin: 0 0 8px;
+}
+
+.ws-reader-section p {
+  font-size: 0.96rem;
+  line-height: 1.74;
+  color: var(--w-soft);
+}
+
+.ws-timeline-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.ws-timeline-table th,
+.ws-timeline-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.5;
+  vertical-align: top;
+}
+
+.ws-timeline-table th {
+  color: var(--g);
+  font-family: var(--font-brand);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
+/* Inline Lab Blocks (keep nesting shallow: flat surface, hairline border) */
+.ws-lab-block {
+  border-top: 1px solid var(--line-gold);
+  padding-top: 20px;
+  display: grid;
+  gap: 14px;
+}
+
+.ws-sim-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ws-sim-metric {
+  background: var(--surf);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 14px;
+}
+
+.ws-sim-metric-val {
+  font-family: var(--font-head);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--y);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.ws-sim-metric-lbl {
+  font-size: 0.8rem;
+  color: var(--m);
+  margin-top: 4px;
+  line-height: 1.45;
+}
+
+.ws-range-slider {
+  width: 100%;
+  accent-color: var(--g);
+  cursor: pointer;
+  min-height: 28px;
+}
+
+.ws-dilemma-choices {
+  display: grid;
+  gap: 10px;
+}
+
+.ws-dilemma-btn {
+  text-align: left;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--surf);
+  color: var(--w-soft);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  cursor: pointer;
+  transition: border-color var(--ease), background-color var(--ease);
+}
+
+.ws-dilemma-btn:hover:not(:disabled) {
+  border-color: var(--g);
+  background: var(--surf2);
+}
+
+.ws-dilemma-btn.is-picked {
+  border-color: var(--g);
+  background: rgba(212, 175, 106, 0.14);
+  color: var(--y);
+  font-weight: 600;
+}
+
+.ws-dilemma-btn:disabled {
+  opacity: 0.82;
+  cursor: default;
+}
+
+.ws-reader-cta {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.ws-table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .ws-case-grid,
+  .ws-quant-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .ws-split-50,
+  .ws-zone-grid,
+  .ws-case-grid,
+  .ws-quant-grid,
+  .ws-sim-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
