@@ -1,0 +1,245 @@
+/* Wealth Say — Interactive 3D Global-6 Orrery & Tactile Card Tilt */
+
+/* ---------- 3D Orrery Stage (Home Hero Spotlight) ---------- */
+.ws-3d-stage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ws-3d-viewport {
+  position: relative;
+  width: 100%;
+  height: clamp(238px, 26vw, 286px);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-gold);
+  background: radial-gradient(88% 78% at 50% 44%, var(--drop-glow) 0%, var(--ink) 80%);
+  overflow: hidden;
+  outline: none;
+}
+
+.ws-3d-viewport:focus-visible {
+  outline: 2px solid var(--y);
+  outline-offset: 2px;
+}
+
+#ws-3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+#ws-3d-canvas.is-dragging {
+  cursor: grabbing;
+}
+
+.ws-3d-hint {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  pointer-events: none;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--badge-disc-bg);
+  border: 1px solid var(--line);
+  color: var(--m);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.ws-3d-vantages {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  z-index: 2;
+}
+
+.ws-3d-vantage-btn {
+  min-height: 28px;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--badge-disc-bg);
+  color: var(--w-soft);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--ease), color var(--ease), background-color var(--ease);
+}
+
+.ws-3d-vantage-btn:hover,
+.ws-3d-vantage-btn.is-active {
+  border-color: var(--g);
+  background: var(--g-soft);
+  color: var(--y);
+}
+
+.ws-3d-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.ws-3d-pill {
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--surf);
+  color: var(--w-soft);
+  font-family: var(--font-brand);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: border-color var(--ease), background-color var(--ease), color var(--ease), transform var(--ease);
+}
+
+.ws-3d-pill:hover {
+  border-color: var(--g2);
+  color: var(--y);
+}
+
+.ws-3d-pill.is-active {
+  border-color: var(--g);
+  background: linear-gradient(180deg, var(--btn-gold-top), var(--btn-gold-bot));
+  color: var(--btn-gold-ink);
+}
+
+.ws-3d-pill.is-down:not(.is-active) {
+  border-color: var(--r-line);
+  color: var(--r);
+}
+
+.ws-3d-readout {
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surf);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  min-width: 0;
+}
+
+.ws-3d-readout-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ws-3d-readout-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: var(--font-head);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--w);
+  line-height: 1.35;
+}
+
+.ws-3d-readout-val {
+  color: var(--y);
+  font-variant-numeric: tabular-nums;
+}
+
+.ws-3d-readout-note {
+  font-size: 0.74rem;
+  color: var(--m);
+  line-height: 1.4;
+}
+
+.ws-3d-readout-delta {
+  flex: 0 0 auto;
+  font-family: var(--font-head);
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .ws-3d-viewport {
+    height: 224px;
+  }
+
+  .ws-3d-hint {
+    display: none;
+  }
+
+  .ws-3d-readout {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+
+/* ---------- Tactile 3D Perspective Card Tilt & Specular Sheen ---------- */
+.ws-tilt-ready {
+  position: relative;
+  overflow: clip;
+  transform-style: preserve-3d;
+  transform: perspective(960px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color var(--ease), box-shadow var(--ease);
+  will-change: transform;
+}
+
+.ws-tilt-ready.ws-tilt-active {
+  transition: transform 70ms linear, border-color var(--ease), box-shadow var(--ease);
+  border-color: var(--g2);
+  box-shadow: var(--shadow-card);
+}
+
+.ws-tilt-ready::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    var(--specular-gold),
+    transparent 72%
+  );
+  transition: opacity 220ms ease;
+}
+
+.ws-tilt-ready.ws-tilt-active::before {
+  opacity: 1;
+}
+
+.ws-tilt-ready > * {
+  position: relative;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-tilt-ready,
+  .ws-tilt-ready.ws-tilt-active {
+    transform: none !important;
+    transition: none !important;
+    will-change: auto;
+  }
+
+  .ws-tilt-ready::before {
+    display: none !important;
+  }
+}

@@ -6,9 +6,11 @@
   <title>Wealth Say — Interactive Newsroom &amp; Playable Wealth Lab</title>
   <meta name="description" content="Wealth Say · Investment &amp; Insights — ข่าวการเงินโลก Global-6 บทวิเคราะห์เชิงระบบ เกมจำลองชีวิต และสนามฝึกวินัยการลงทุน" />
   <link rel="icon" type="image/svg+xml" href="./assets/brand/ws_emblem.svg" />
+  <script>(function(){try{var s=JSON.parse(localStorage.getItem('ws_state_v1')||'{}');if(s&&s.settings&&s.settings.theme==='light'){document.documentElement.dataset.theme='light';}}catch(e){}})();</script>
   <link rel="stylesheet" href="./assets/fonts/fonts.css" />
   <link rel="stylesheet" href="./assets/css/ws-tokens.css" />
   <link rel="stylesheet" href="./assets/css/ws-components.css" />
+  <link rel="stylesheet" href="./assets/css/ws-3d.css" />
   <link rel="stylesheet" href="./assets/css/ws-newsroom.css" />
 </head>
 <body>
@@ -42,10 +44,8 @@
 
           <div class="ws-frame-double">
             <div class="ws-spotlight-body">
-              <img class="ws-spotlight-lockup" src="./assets/brand/ws_lockup.svg" width="600" height="284" alt="WEALTH SAY · Investment &amp; Insights" />
-              <p class="ws-serif" style="font-size:0.98rem;color:var(--w);margin:0;max-width:34ch;">
-                “วินัยเชิงระบบและการคุมความเสี่ยง สำคัญกว่าการคาดเดาตลาดในระยะสั้น”
-              </p>
+              <img class="ws-spotlight-lockup" src="./assets/brand/ws_lockup.svg" width="600" height="284" style="width:min(176px,100%);" alt="WEALTH SAY · Investment &amp; Insights" />
+              <div id="ws-hero-3d-stage" class="ws-3d-stage" aria-label="แบบจำลอง 3 มิติ Global-6 Market Orrery"></div>
               <div class="ws-spotlight-stats" aria-label="สถานะความคืบหน้าของคุณ">
                 <div class="ws-spotlight-stat">
                   <span class="ws-spotlight-stat-val" id="ws-spot-iq">0 IQ</span>

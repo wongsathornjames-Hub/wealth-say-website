@@ -8,7 +8,7 @@
   top: 0;
   z-index: var(--z-header);
   width: 100%;
-  background: rgba(10, 10, 11, 0.94);
+  background: var(--header-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
@@ -202,7 +202,7 @@
   padding: 0 5px;
   border-radius: var(--radius-pill);
   background: var(--g);
-  color: var(--ink);
+  color: var(--btn-gold-ink);
   font-family: var(--font-head);
   font-size: 0.74rem;
   font-weight: 800;
@@ -214,6 +214,41 @@
   background: var(--surf2);
   color: var(--m);
   border: 1px solid var(--line);
+}
+
+#ws-theme-toggle [data-theme-icon="moon"] {
+  display: none;
+}
+
+html[data-theme="light"] #ws-theme-toggle [data-theme-icon="sun"] {
+  display: none;
+}
+
+html[data-theme="light"] #ws-theme-toggle [data-theme-icon="moon"] {
+  display: block;
+}
+
+@media (max-width: 1360px) {
+  #ws-theme-toggle [data-theme-label] {
+    display: none;
+  }
+}
+
+/* Light-mode logo & wordmark contrast calibration */
+html[data-theme="light"] .ws-brand-wordmark,
+html[data-theme="light"] .ws-footer-tagline,
+html[data-theme="light"] img[src*="ws_wordmark.png"] {
+  filter: brightness(0.42) contrast(1.28) saturate(1.25);
+}
+
+html[data-theme="light"] .ws-spotlight-lockup {
+  box-sizing: content-box;
+  background: linear-gradient(160deg, #1a1814, #0e0d0c);
+  border: 1px solid var(--frame-border);
+  border-radius: 10px;
+  padding: 10px 16px;
+  max-width: calc(100% - 32px);
+  box-shadow: 0 6px 18px rgba(26, 20, 10, 0.16);
 }
 
 #ws-menu-toggle {
@@ -287,17 +322,18 @@
   .ws-header-utility-btns {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     margin-left: auto;
   }
 
   .ws-icon-btn {
-    min-width: 40px;
-    min-height: 40px;
-    padding: 0 8px;
+    min-width: 38px;
+    min-height: 38px;
+    padding: 0 7px;
   }
 
-  #ws-sfx-toggle [data-sfx-label] {
+  #ws-sfx-toggle [data-sfx-label],
+  #ws-theme-toggle [data-theme-label] {
     display: none;
   }
 
@@ -337,7 +373,7 @@
   width: 100%;
   max-width: 100%;
   overflow: hidden;
-  background: rgba(14, 13, 12, 0.96);
+  background: var(--ticker-bg);
   border-bottom: 1px solid var(--line);
 }
 
@@ -469,10 +505,10 @@
 .ws-frame-double,
 .ws-double-frame {
   position: relative;
-  background: linear-gradient(160deg, #1b1812, #0d0c0b);
-  border: 2px solid rgba(212, 175, 106, 0.62);
+  background: linear-gradient(160deg, var(--frame-top), var(--frame-bot));
+  border: 2px solid var(--frame-border);
   border-radius: var(--radius-lg);
-  padding: 28px;
+  padding: 24px;
   box-shadow: var(--shadow-card);
 }
 
@@ -481,7 +517,7 @@
   content: "";
   position: absolute;
   inset: 8px;
-  border: 1px solid rgba(212, 175, 106, 0.32);
+  border: 1px solid var(--frame-inner-border);
   border-radius: 8px;
   pointer-events: none;
 }
@@ -510,26 +546,26 @@
 }
 
 .ws-btn-gold {
-  background: linear-gradient(180deg, var(--y), var(--g-btn-bot));
-  color: var(--ink);
+  background: linear-gradient(180deg, var(--btn-gold-top), var(--btn-gold-bot));
+  color: var(--btn-gold-ink);
   font-weight: 700;
-  border-color: var(--y);
+  border-color: var(--btn-gold-top);
 }
 
 .ws-btn-gold:hover {
-  color: var(--ink);
+  color: var(--btn-gold-ink);
   filter: brightness(1.06);
 }
 
 .ws-btn-outline {
-  background: rgba(20, 20, 19, 0.9);
+  background: var(--btn-outline-bg);
   border-color: var(--g2);
   color: var(--y);
 }
 
 .ws-btn-outline:hover {
   border-color: var(--g);
-  background: rgba(212, 175, 106, 0.12);
+  background: var(--g-soft);
   color: var(--y);
 }
 
@@ -585,13 +621,13 @@
 }
 
 .ws-badge-hypo {
-  background: rgba(241, 220, 167, 0.08);
+  background: var(--badge-hypo-bg);
   border: 1px dashed var(--y);
   color: var(--y);
 }
 
 .ws-badge-disc {
-  background: rgba(20, 20, 19, 0.92);
+  background: var(--badge-disc-bg);
   border: 1px solid var(--g);
   color: var(--y);
 }
@@ -615,7 +651,7 @@
   position: fixed;
   inset: 0;
   z-index: var(--z-overlay);
-  background: rgba(5, 5, 6, 0.78);
+  background: var(--overlay-bg);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   opacity: 0;

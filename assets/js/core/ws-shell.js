@@ -6,6 +6,7 @@
 import { WS_CONFIG, fmtTHB } from './ws-config.js';
 import { wsStorage } from './ws-storage.js';
 import { wsSfx } from './ws-sfx.js';
+import { init3dCardTilt } from './ws-3d-tilt.js';
 
 const LAYER_IDS = ['ws-cart-drawer', 'ws-modal', 'ws-lead-modal', 'ws-share-modal'];
 const ORDER_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -186,6 +187,17 @@ function renderHeader(activeNav) {
         </button>
 
         <div class="ws-header-utility-btns">
+          <button type="button" id="ws-theme-toggle" class="ws-icon-btn" aria-pressed="false" aria-label="สลับโหมดสว่างและโหมดมืด" title="สลับโหมดสว่าง / โหมดมืด">
+            <svg data-theme-icon="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+            <svg data-theme-icon="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span data-theme-label>โหมดสว่าง</span>
+          </button>
+
           <button type="button" id="ws-sfx-toggle" class="ws-icon-btn" aria-pressed="false" aria-label="เปิดหรือปิดเสียงเอฟเฟกต์">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M11 5L6 9H2v6h4l5 4V5z"/>
@@ -229,6 +241,20 @@ function renderHeader(activeNav) {
     profileBtn.addEventListener('click', () => {
       wsSfx.play('click');
       openProfileModal();
+    });
+  }
+
+  const themeBtn = document.getElementById('ws-theme-toggle');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = wsStorage.getTheme() === 'light' ? 'dark' : 'light';
+      wsStorage.setTheme(next);
+      applyThemeToDom(next);
+      wsSfx.play('click');
+      showToast(
+        next === 'light' ? 'สลับเป็นโหมดสว่าง (Ivory & Gold) แล้ว' : 'สลับเป็นโหมดมืด (Obsidian & Gold) แล้ว',
+        'gold'
+      );
     });
   }
 
@@ -307,7 +333,7 @@ function renderFooter() {
         <div class="ws-footer-brand-stack">
           <div class="ws-footer-brand-row">
             <img src="./assets/brand/ws_emblem.svg" width="38" height="38" alt="Wealth Say Emblem" />
-            <img src="./assets/brand/ws_wordmark.png" width="164" height="21" style="height:21px;width:auto;" alt="WEALTH SAY" />
+            <img class="ws-brand-wordmark" src="./assets/brand/ws_wordmark.png" width="164" height="21" style="height:21px;width:auto;" alt="WEALTH SAY" />
           </div>
           <img class="ws-footer-tagline" src="./assets/brand/ws_tagline.png" width="188" height="13" alt="INVESTMENT &amp; INSIGHTS" />
           <p class="ws-footer-meta">${escapeHtml(WS_CONFIG.brand.scopeNote)}</p>
@@ -415,6 +441,17 @@ function mountOverlayAndContainers() {
   toast.setAttribute('aria-live', 'polite');
 }
 
+function applyThemeToDom(theme = wsStorage.getTheme()) {
+  const safeTheme = theme === 'light' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = safeTheme;
+  const btn = document.getElementById('ws-theme-toggle');
+  if (!btn) return;
+  const isLight = safeTheme === 'light';
+  btn.setAttribute('aria-pressed', String(isLight));
+  const labelEl = btn.querySelector('[data-theme-label]');
+  if (labelEl) labelEl.textContent = isLight ? 'โหมดมืด' : 'โหมดสว่าง';
+}
+
 function syncSfxButton(enabled = wsSfx.isEnabled()) {
   const btn = document.getElementById('ws-sfx-toggle');
   if (!btn) return;
@@ -442,6 +479,7 @@ function syncHudAndCart(stateSnapshot = wsStorage.getState()) {
     cartCountEl.setAttribute('data-empty', String(cartLen === 0));
   }
 
+  applyThemeToDom(stateSnapshot.settings?.theme || 'dark');
   syncSfxButton(stateSnapshot.profile.sfxEnabled === true);
   renderCartItems(stateSnapshot);
 }
@@ -902,12 +940,18 @@ export function initShell({ activeNav = 'home', showTicker = true } = {}) {
   renderFooter();
   mountOverlayAndContainers();
   syncHudAndCart(wsStorage.getState());
+  applyThemeToDom(wsStorage.getTheme());
+  init3dCardTilt();
 
   if (!shellInitialized) {
     shellInitialized = true;
 
     unsubscribeStorage = wsStorage.subscribe((nextState) => {
       syncHudAndCart(nextState);
+    });
+
+    window.addEventListener('ws:theme-change', (ev) => {
+      applyThemeToDom(ev.detail?.theme || wsStorage.getTheme());
     });
 
     window.addEventListener('ws:sfx-change', (ev) => {

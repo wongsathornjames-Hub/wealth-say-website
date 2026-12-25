@@ -25,6 +25,7 @@ function createDefaultState() {
     settings: {
       sfxEnabled: false,
       readingMode: '30s',
+      theme: 'dark',
     },
     dailyQuiz: {
       completedDate: null,
@@ -144,6 +145,7 @@ function normalizeState(raw) {
   const modeVal = modeRaw === 'deep' ? 'deep' : '30s';
   base.articles.readingMode = modeVal;
   base.settings.readingMode = modeVal;
+  base.settings.theme = s.theme === 'light' ? 'light' : 'dark';
 
   const rpg = isPlainObject(raw.rpg) ? raw.rpg : {};
   base.rpg.runsCompleted = nonNegInt(rpg.runsCompleted, 0);
@@ -438,6 +440,24 @@ export function setReadingMode(mode) {
   return val;
 }
 
+export function getTheme() {
+  return state.settings && state.settings.theme === 'light' ? 'light' : 'dark';
+}
+
+export function setTheme(theme) {
+  const val = theme === 'light' ? 'light' : 'dark';
+  if (!state.settings) state.settings = { sfxEnabled: false, readingMode: '30s', theme: 'dark' };
+  state.settings.theme = val;
+  if (typeof document !== 'undefined') {
+    document.documentElement.dataset.theme = val;
+  }
+  persistState({ type: 'theme', theme: val });
+  if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+    window.dispatchEvent(new CustomEvent('ws:theme-change', { detail: { theme: val } }));
+  }
+  return val;
+}
+
 export function recordDailyQuiz(dateStr, sessionId, answers = {}, score = 0, xp = 0) {
   const safeDate = safeYmd(dateStr) || getTodayBkk();
   const safeSession =
@@ -655,6 +675,8 @@ export const wsStorage = {
   setDisplayName,
   setSfxEnabled,
   setReadingMode,
+  getTheme,
+  setTheme,
   recordDailyQuiz,
   recordArticleRead,
   recordDilemma,

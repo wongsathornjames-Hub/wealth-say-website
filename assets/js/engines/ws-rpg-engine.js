@@ -170,16 +170,16 @@ function buildProgressionSvg(history) {
 
   return `
     <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="กราฟความมั่งคั่งสุทธิจำลองรายไตรมาส">
-      <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="#3A3326" stroke-width="1" stroke-dasharray="4 4" />
-      <line x1="${padL}" y1="${zeroY}" x2="${W - padR}" y2="${zeroY}" stroke="#A49A87" stroke-width="1.2" />
-      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="#3A3326" stroke-width="1.2" />
-      <polygon points="${area}" fill="#D4AF6A" fill-opacity="0.16" />
-      <polyline points="${poly}" fill="none" stroke="#D4AF6A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
-      <circle cx="${xOf(pts.length - 1).toFixed(1)}" cy="${yOf(pts[pts.length - 1]).toFixed(1)}" r="5" fill="#F1DCA7" />
-      <text x="${padL - 8}" y="${padT + 4}" text-anchor="end" fill="#A49A87" font-size="11" font-family="Kanit, sans-serif">${escapeHtml(fmtTHB(maxV))}</text>
-      <text x="${padL - 8}" y="${Number(zeroY) + 4}" text-anchor="end" fill="#A49A87" font-size="11" font-family="Kanit, sans-serif">฿0</text>
-      <text x="${padL}" y="${H - 10}" fill="#A49A87" font-size="11" font-family="IBM Plex Sans Thai, sans-serif">เริ่มต้น</text>
-      <text x="${W - padR}" y="${H - 10}" text-anchor="end" fill="#F1DCA7" font-size="11" font-family="IBM Plex Sans Thai, sans-serif">จบเกม (Q${pts.length - 1})</text>
+      <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="var(--line)" stroke-width="1" stroke-dasharray="4 4" />
+      <line x1="${padL}" y1="${zeroY}" x2="${W - padR}" y2="${zeroY}" stroke="var(--m)" stroke-width="1.2" />
+      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="var(--line)" stroke-width="1.2" />
+      <polygon points="${area}" fill="var(--g)" fill-opacity="0.16" />
+      <polyline points="${poly}" fill="none" stroke="var(--g)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+      <circle cx="${xOf(pts.length - 1).toFixed(1)}" cy="${yOf(pts[pts.length - 1]).toFixed(1)}" r="5" fill="var(--y)" />
+      <text x="${padL - 8}" y="${padT + 4}" text-anchor="end" fill="var(--m)" font-size="11" font-family="Kanit, sans-serif">${escapeHtml(fmtTHB(maxV))}</text>
+      <text x="${padL - 8}" y="${Number(zeroY) + 4}" text-anchor="end" fill="var(--m)" font-size="11" font-family="Kanit, sans-serif">฿0</text>
+      <text x="${padL}" y="${H - 10}" fill="var(--m)" font-size="11" font-family="IBM Plex Sans Thai, sans-serif">เริ่มต้น</text>
+      <text x="${W - padR}" y="${H - 10}" text-anchor="end" fill="var(--y)" font-size="11" font-family="IBM Plex Sans Thai, sans-serif">จบเกม (Q${pts.length - 1})</text>
     </svg>
   `;
 }

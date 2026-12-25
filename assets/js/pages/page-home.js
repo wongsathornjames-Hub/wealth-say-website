@@ -9,8 +9,14 @@ import { wsShareCard } from '../core/ws-share-card.js';
 import { initShell, openLeadModal, openProfileModal } from '../core/ws-shell.js';
 import { CASE_STUDIES } from '../data/ws-data-articles.js';
 import { A1_SESSIONS } from '../data/ws-data-a1.js';
+import { mountGlobal6Orrery } from '../engines/ws-3d-engine.js';
 
 initShell({ activeNav: 'home', showTicker: true });
+
+const orreryStage = document.getElementById('ws-hero-3d-stage');
+if (orreryStage) {
+  mountGlobal6Orrery(orreryStage);
+}
 
 function escapeHtml(str) {
   return String(str ?? '')

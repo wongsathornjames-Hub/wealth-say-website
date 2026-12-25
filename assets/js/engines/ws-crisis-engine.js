@@ -91,19 +91,19 @@ function buildEquitySvg(playerCurve, benchCurve) {
 
   return `
     <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="กราฟเปรียบเทียบพอร์ตจำลองของคุณกับเกณฑ์กระจายความเสี่ยง">
-      <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="#3A3326" stroke-width="1" stroke-dasharray="4 4" />
-      <line x1="${padL}" y1="${yOf(100).toFixed(1)}" x2="${W - padR}" y2="${yOf(100).toFixed(1)}" stroke="#3A3326" stroke-width="1" />
-      <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#A49A87" stroke-width="1.2" />
-      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="#3A3326" stroke-width="1.2" />
-      <polyline points="${bLine}" fill="none" stroke="#A49A87" stroke-width="2" stroke-dasharray="6 5" />
-      <polyline points="${pLine}" fill="none" stroke="#D4AF6A" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" />
-      <text x="${padL - 8}" y="${yOf(100) + 4}" text-anchor="end" fill="#A49A87" font-size="11" font-family="Kanit, sans-serif">100</text>
-      <text x="${padL - 8}" y="${padT + 4}" text-anchor="end" fill="#A49A87" font-size="11" font-family="Kanit, sans-serif">${Math.round(maxV)}</text>
-      <text x="${padL - 8}" y="${H - padB}" text-anchor="end" fill="#A49A87" font-size="11" font-family="Kanit, sans-serif">${Math.round(minV)}</text>
-      <text x="${padL}" y="${H - 10}" fill="#A49A87" font-size="11" font-family="IBM Plex Sans Thai, sans-serif">เริ่มต้น</text>
-      <text x="${padL + 90}" y="${H - 10}" fill="#D4AF6A" font-size="11" font-family="IBM Plex Sans Thai, sans-serif">■ พอร์ตคุณ</text>
-      <text x="${padL + 175}" y="${H - 10}" fill="#A49A87" font-size="11" font-family="IBM Plex Sans Thai, sans-serif">--- เกณฑ์หุ้น 100%</text>
-      <text x="${W - padR}" y="${H - 10}" text-anchor="end" fill="#F1DCA7" font-size="11" font-family="IBM Plex Sans Thai, sans-serif">จบสนาม</text>
+      <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="var(--line)" stroke-width="1" stroke-dasharray="4 4" />
+      <line x1="${padL}" y1="${yOf(100).toFixed(1)}" x2="${W - padR}" y2="${yOf(100).toFixed(1)}" stroke="var(--line)" stroke-width="1" />
+      <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="var(--m)" stroke-width="1.2" />
+      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="var(--line)" stroke-width="1.2" />
+      <polyline points="${bLine}" fill="none" stroke="var(--m)" stroke-width="2" stroke-dasharray="6 5" />
+      <polyline points="${pLine}" fill="none" stroke="var(--g)" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" />
+      <text x="${padL - 8}" y="${yOf(100) + 4}" text-anchor="end" fill="var(--m)" font-size="11" font-family="Kanit, sans-serif">100</text>
+      <text x="${padL - 8}" y="${padT + 4}" text-anchor="end" fill="var(--m)" font-size="11" font-family="Kanit, sans-serif">${Math.round(maxV)}</text>
+      <text x="${padL - 8}" y="${H - padB}" text-anchor="end" fill="var(--m)" font-size="11" font-family="Kanit, sans-serif">${Math.round(minV)}</text>
+      <text x="${padL}" y="${H - 10}" fill="var(--m)" font-size="11" font-family="IBM Plex Sans Thai, sans-serif">เริ่มต้น</text>
+      <text x="${padL + 90}" y="${H - 10}" fill="var(--g)" font-size="11" font-family="IBM Plex Sans Thai, sans-serif">■ พอร์ตคุณ</text>
+      <text x="${padL + 175}" y="${H - 10}" fill="var(--m)" font-size="11" font-family="IBM Plex Sans Thai, sans-serif">--- เกณฑ์หุ้น 100%</text>
+      <text x="${W - padR}" y="${H - 10}" text-anchor="end" fill="var(--y)" font-size="11" font-family="IBM Plex Sans Thai, sans-serif">จบสนาม</text>
     </svg>
   `;
 }
