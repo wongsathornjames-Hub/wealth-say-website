@@ -9,7 +9,7 @@ import { wsStorage } from '../core/ws-storage.js';
 import { wsSfx } from '../core/ws-sfx.js';
 import { wsShareCard } from '../core/ws-share-card.js';
 import { openModal, showToast } from '../core/ws-shell.js';
-import { A1_DATA_DATE, A1_SESSIONS, QUANT_GLOSSARY, DAILY_QUIZZES } from '../data/ws-data-a1.js';
+import { wsLiveMarket } from '../core/ws-live-market.js';
 import { CASE_CATEGORIES, CASE_STUDIES } from '../data/ws-data-articles.js';
 
 function escapeHtml(str) {
@@ -34,8 +34,37 @@ function findSku(skuId) {
 let activeSessionId = '08:00';
 let activeCategory = 'all';
 let activeSlug = CASE_STUDIES[0].slug;
+let radarContainerRef = null;
+let tabsContainerRef = null;
+let radarOnSessionChange = null;
+let quantContainerRef = null;
 let quizContainerRef = null;
 let readerContainerRef = null;
+let liveA1Subscribed = false;
+
+function ensureLiveA1Subscription() {
+  if (liveA1Subscribed) return;
+  liveA1Subscribed = true;
+  wsLiveMarket.subscribeLiveA1(() => {
+    if (radarContainerRef) {
+      mountA1Radar(radarContainerRef, {
+        tabsEl: tabsContainerRef,
+        onSessionChange: radarOnSessionChange,
+      });
+    }
+    if (quantContainerRef) {
+      mountQuantStrip(quantContainerRef);
+    }
+    if (quizContainerRef) {
+      const hasUserSelection = Boolean(
+        quizContainerRef.querySelector('#ws-daily-quiz-form input[type="radio"]:checked:not(:disabled)')
+      );
+      if (!hasUserSelection) {
+        mountDailyQuiz(quizContainerRef);
+      }
+    }
+  });
+}
 
 function renderA1RadarContent(radarEl, session) {
   const z0Html = session.zone0
@@ -106,15 +135,26 @@ function renderA1RadarContent(radarEl, session) {
 
 export function mountA1Radar(radarEl, { tabsEl, onSessionChange } = {}) {
   if (!radarEl) return;
+  radarContainerRef = radarEl;
   const tabsTarget = tabsEl || document.getElementById('ws-a1-session-tabs');
+  tabsContainerRef = tabsTarget;
+  if (typeof onSessionChange === 'function') {
+    radarOnSessionChange = onSessionChange;
+  }
+  ensureLiveA1Subscription();
+
+  const liveA1 = wsLiveMarket.getLiveA1Snapshot();
+  const sessions = liveA1.sessions;
 
   const renderTabs = () => {
     if (!tabsTarget) return;
     tabsTarget.setAttribute('role', 'tablist');
-    tabsTarget.innerHTML = A1_SESSIONS.map((s) => {
-      const active = s.id === activeSessionId;
-      return `<button type="button" role="tab" class="ws-tab-btn${active ? ' is-active' : ''}" data-session-id="${escapeHtml(s.id)}" aria-selected="${String(active)}">${escapeHtml(s.label)}</button>`;
-    }).join('');
+    tabsTarget.innerHTML = sessions
+      .map((s) => {
+        const active = s.id === activeSessionId;
+        return `<button type="button" role="tab" class="ws-tab-btn${active ? ' is-active' : ''}" data-session-id="${escapeHtml(s.id)}" aria-selected="${String(active)}">${escapeHtml(s.label)}</button>`;
+      })
+      .join('');
 
     tabsTarget.querySelectorAll('[data-session-id]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -123,49 +163,62 @@ export function mountA1Radar(radarEl, { tabsEl, onSessionChange } = {}) {
         activeSessionId = sid;
         wsSfx.play('click');
         renderTabs();
-        const found = A1_SESSIONS.find((s) => s.id === activeSessionId) || A1_SESSIONS[0];
+        const latestSessions = wsLiveMarket.getLiveA1Snapshot().sessions;
+        const found = latestSessions.find((s) => s.id === activeSessionId) || latestSessions[0];
         renderA1RadarContent(radarEl, found);
         if (quizContainerRef) {
           mountDailyQuiz(quizContainerRef);
         }
-        if (typeof onSessionChange === 'function') onSessionChange(found);
+        if (typeof radarOnSessionChange === 'function') radarOnSessionChange(found);
       });
     });
   };
 
   renderTabs();
-  const current = A1_SESSIONS.find((s) => s.id === activeSessionId) || A1_SESSIONS[0];
+  const current = sessions.find((s) => s.id === activeSessionId) || sessions[0];
   renderA1RadarContent(radarEl, current);
 }
 
 export function mountQuantStrip(el) {
   if (!el) return;
+  quantContainerRef = el;
+  ensureLiveA1Subscription();
+
+  const liveA1 = wsLiveMarket.getLiveA1Snapshot();
+  const liveMarket = wsLiveMarket.getLiveMarketSnapshot();
+  const quantList = liveA1.quantGlossary;
+  const dateLabel = liveMarket.dataDateLabel || liveA1.dataDate;
+
   el.innerHTML = `
     <div class="ws-eyebrow-row">
       <div>
         <span class="ws-kicker">QUANT METRICS &amp; 1-CLICK GLOSSARY</span>
         <h2 class="ws-h2" style="margin-top:6px;">ตัวชี้วัดเชิงปริมาณ (คลิกคำศัพท์เพื่ออ่านคำอธิบายภาษาไทย)</h2>
       </div>
-      <span class="ws-badge ws-badge-sponsor">${escapeHtml(A1_DATA_DATE)}</span>
+      <span class="ws-badge ws-badge-sponsor">${escapeHtml(dateLabel)}</span>
     </div>
     <div class="ws-quant-grid">
-      ${QUANT_GLOSSARY.map((g) => {
-        const cls = g.tone === 'loss' ? 'ws-down' : g.tone === 'pending' ? 'ws-quant-pending' : 'ws-gold';
-        return `
+      ${quantList
+        .map((g) => {
+          const cls = g.tone === 'loss' ? 'ws-down' : g.tone === 'pending' ? 'ws-quant-pending' : 'ws-gold';
+          return `
           <button type="button" class="ws-quant-btn" data-term="${escapeHtml(g.id)}" aria-label="อ่านความหมาย ${escapeHtml(g.term)}">
             <span class="ws-quant-term">${escapeHtml(g.term)}</span>
             <span class="ws-quant-val ${cls}">${escapeHtml(g.valueText)}</span>
             <span class="ws-quant-hint">${escapeHtml(g.hint)}</span>
           </button>
         `;
-      }).join('')}
+        })
+        .join('')}
     </div>
   `;
 
   el.querySelectorAll('[data-term]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const id = btn.getAttribute('data-term');
-      const item = QUANT_GLOSSARY.find((g) => g.id === id);
+      const latestA1 = wsLiveMarket.getLiveA1Snapshot();
+      const latestDate = wsLiveMarket.getLiveMarketSnapshot().dataDateLabel || latestA1.dataDate;
+      const item = latestA1.quantGlossary.find((g) => g.id === id);
       if (!item) return;
       wsSfx.play('pop');
       openModal(
@@ -178,7 +231,7 @@ export function mountQuantStrip(el) {
             </div>
             <div class="ws-row">
               <span class="ws-badge ws-badge-disc">${escapeHtml(WS_CONFIG.brand.disclaimer)}</span>
-              <span class="ws-muted" style="font-size:0.8rem;">${escapeHtml(A1_DATA_DATE)}</span>
+              <span class="ws-muted" style="font-size:0.8rem;">${escapeHtml(latestDate)}</span>
             </div>
           </div>
         `,
@@ -191,8 +244,12 @@ export function mountQuantStrip(el) {
 export function mountDailyQuiz(el) {
   if (!el) return;
   quizContainerRef = el;
-  const sessionId = DAILY_QUIZZES[activeSessionId] ? activeSessionId : '08:00';
-  const questions = DAILY_QUIZZES[sessionId];
+  ensureLiveA1Subscription();
+
+  const liveA1 = wsLiveMarket.getLiveA1Snapshot();
+  const quizzes = liveA1.dailyQuizzes;
+  const sessionId = quizzes[activeSessionId] ? activeSessionId : '08:00';
+  const questions = quizzes[sessionId];
   const today = getTodayBkk();
   const state = wsStorage.getState();
   const key = `${today}::${sessionId}`;
@@ -297,6 +354,7 @@ export function mountDailyQuiz(el) {
     shareBtn.addEventListener('click', () => {
       const snap = wsStorage.getState();
       const rk = wsStorage.getRank(snap.profile.wealthIq);
+      const latestDate = wsLiveMarket.getLiveMarketSnapshot().dataDateLabel || liveA1.dataDate;
       wsShareCard.openShareCardModal({
         kicker: `DAILY A1 QUIZ · ${sessionId} น.`,
         title: 'ผลควิซอ่านตลาดโลก Wealth Say',
@@ -307,7 +365,7 @@ export function mountDailyQuiz(el) {
           { label: 'Wealth IQ', value: String(snap.profile.wealthIq), tone: 'gold' },
           { label: 'Daily Streak', value: `${snap.profile.streakDays} วัน`, tone: 'gold' },
         ],
-        footnote: `รอบ ${sessionId} น. · ${A1_DATA_DATE}`,
+        footnote: `รอบ ${sessionId} น. · ${latestDate}`,
         isHypothetical: true,
         filename: 'wealth-say-daily-quiz.png',
       });

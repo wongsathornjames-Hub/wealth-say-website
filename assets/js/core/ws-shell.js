@@ -7,16 +7,19 @@ import { WS_CONFIG, fmtTHB } from './ws-config.js';
 import { wsStorage } from './ws-storage.js';
 import { wsSfx } from './ws-sfx.js';
 import { init3dCardTilt } from './ws-3d-tilt.js';
+import { wsLiveMarket } from './ws-live-market.js';
 
 const LAYER_IDS = ['ws-cart-drawer', 'ws-modal', 'ws-lead-modal', 'ws-share-modal'];
 const ORDER_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
 let shellInitialized = false;
 let currentActiveNav = 'home';
+let currentShowTicker = true;
 let activeLayerId = null;
 let lastFocusedElement = null;
 let latestOrderReceipt = null;
 let unsubscribeStorage = null;
+let unsubscribeLive = null;
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -276,7 +279,15 @@ function renderHeader(activeNav) {
   }
 }
 
-function renderTicker(showTicker) {
+function syncLiveDateBadges(snap = wsLiveMarket.getLiveMarketSnapshot()) {
+  if (!snap || !snap.dataDateLabel) return;
+  document.querySelectorAll('[data-ws-date-badge]').forEach((el) => {
+    const mode = el.getAttribute('data-ws-date-badge');
+    el.textContent = mode === 'prefix' ? `Global-6 · ${snap.dataDateLabel}` : snap.dataDateLabel;
+  });
+}
+
+function renderTicker(showTicker, snap = wsLiveMarket.getLiveMarketSnapshot()) {
   let ticker = document.getElementById('ws-ticker-bar');
   const header = document.getElementById('ws-header');
   if (!ticker) {
@@ -292,12 +303,46 @@ function renderTicker(showTicker) {
   ticker.setAttribute('aria-label', 'ภาพรวมตลาด Global-6');
   ticker.hidden = !showTicker;
 
-  const chipsHtml = WS_CONFIG.tickers
+  const tickersList = Array.isArray(snap?.tickers) && snap.tickers.length > 0 ? snap.tickers : WS_CONFIG.tickers;
+  const dateLabel = snap?.dataDateLabel || WS_CONFIG.brand.dataDateLabel;
+  const liveBadgeText = snap?.liveMode === 'realtime' ? 'LIVE' : 'AUTO';
+  const liveBadgeTitle =
+    snap?.liveMode === 'realtime'
+      ? `คริปโตสตรีมสด (${snap.cryptoLiveAt || 'Real-time'}) + ข้อมูลตลาดอัปเดตอัตโนมัติทุก 30 นาที`
+      : 'อัปเดตอัตโนมัติทุก 30 นาทีผ่าน GitHub Actions + รีเฟรชได้ทันที';
+
+  // Fast in-place patch when structure already mounted (preserves horizontal scroll & button focus)
+  const existingDateEl = ticker.querySelector('[data-ticker-date]');
+  const existingTagEl = ticker.querySelector('.ws-ticker-live-tag');
+  const existingChips = ticker.querySelectorAll('.ws-ticker-chip[data-ticker-id]');
+  if (existingDateEl && existingTagEl && existingChips.length === tickersList.length) {
+    existingTagEl.textContent = liveBadgeText;
+    existingTagEl.setAttribute('title', liveBadgeTitle);
+    existingDateEl.textContent = dateLabel;
+    const byId = new Map(tickersList.map((it) => [it.id, it]));
+    existingChips.forEach((chip) => {
+      const id = chip.getAttribute('data-ticker-id');
+      const item = id ? byId.get(id) : null;
+      if (!item) return;
+      chip.setAttribute('title', item.note || '');
+      const valEl = chip.querySelector('.ws-ticker-val');
+      const chgEl = chip.querySelector('.ws-ticker-chg');
+      if (valEl) valEl.textContent = item.valueText;
+      if (chgEl) {
+        chgEl.textContent = item.changeText;
+        chgEl.classList.toggle('ws-down', item.tone === 'down');
+        chgEl.classList.toggle('ws-up', item.tone !== 'down');
+      }
+    });
+    return;
+  }
+
+  const chipsHtml = tickersList
     .map((item) => {
       const meta = WS_CONFIG.global6Meta[item.cat];
       const toneClass = item.tone === 'down' ? 'ws-down' : 'ws-up';
       return `
-        <div class="ws-ticker-chip" data-cat="${escapeHtml(item.cat)}" title="${escapeHtml(item.note || '')}">
+        <div class="ws-ticker-chip" data-cat="${escapeHtml(item.cat)}" data-ticker-id="${escapeHtml(item.id)}" title="${escapeHtml(item.note || '')}">
           <span class="ws-ticker-cat">${escapeHtml(meta ? meta.shortEn : item.cat.toUpperCase())}</span>
           <span class="ws-ticker-sym">${escapeHtml(item.symbol)}</span>
           <span class="ws-ticker-val">${escapeHtml(item.valueText)}</span>
@@ -310,15 +355,33 @@ function renderTicker(showTicker) {
   ticker.innerHTML = `
     <div class="ws-ticker-inner">
       <div class="ws-ticker-stamp">
+        <span class="ws-ticker-live-tag" title="${escapeHtml(liveBadgeTitle)}">${liveBadgeText}</span>
         <span>Global-6</span>
         <span aria-hidden="true">·</span>
-        <span>${escapeHtml(WS_CONFIG.brand.dataDateLabel)}</span>
+        <span data-ticker-date>${escapeHtml(dateLabel)}</span>
+        <button type="button" id="ws-ticker-refresh" aria-label="รีเฟรชข้อมูลตลาดล่าสุด" title="รีเฟรชข้อมูลตลาดล่าสุด">↻</button>
       </div>
       <div class="ws-ticker-track" tabindex="0" aria-label="รายการดัชนีและสินทรัพย์ Global-6">
         ${chipsHtml}
       </div>
     </div>
   `;
+
+  const refreshBtn = ticker.querySelector('#ws-ticker-refresh');
+  if (refreshBtn) {
+    refreshBtn.addEventListener('click', async () => {
+      if (refreshBtn.disabled) return;
+      refreshBtn.disabled = true;
+      wsSfx.play('click');
+      try {
+        await wsLiveMarket.refreshLiveMarketNow();
+        wsSfx.play('pop');
+        showToast('รีเฟรชข้อมูลตลาด Global-6 ล่าสุดแล้ว', 'gold');
+      } finally {
+        refreshBtn.disabled = false;
+      }
+    });
+  }
 }
 
 function renderFooter() {
@@ -326,6 +389,7 @@ function renderFooter() {
   const linksHtml = WS_CONFIG.nav
     .map((item) => `<li><a href="${item.href}">${escapeHtml(item.label)}</a></li>`)
     .join('');
+  const liveSnap = wsLiveMarket.getLiveMarketSnapshot();
 
   footer.innerHTML = `
     <div class="ws-footer-inner">
@@ -360,7 +424,7 @@ function renderFooter() {
       <div class="ws-footer-bottom">
         <div class="ws-row">
           <span class="ws-badge ws-badge-disc">${escapeHtml(WS_CONFIG.brand.disclaimer)}</span>
-          <span class="ws-badge ws-badge-sponsor">${escapeHtml(WS_CONFIG.brand.dataDateLabel)}</span>
+          <span class="ws-badge ws-badge-sponsor" data-ws-date-badge>${escapeHtml(liveSnap.dataDateLabel || WS_CONFIG.brand.dataDateLabel)}</span>
         </div>
         <div class="ws-footer-meta">
           ${escapeHtml(WS_CONFIG.brand.lockup)} · ${escapeHtml(WS_CONFIG.contact.lineOaHandle)}
@@ -934,13 +998,15 @@ export function openLeadModal(topic = 'A1 Daily Brief') {
    ========================================================================== */
 export function initShell({ activeNav = 'home', showTicker = true } = {}) {
   currentActiveNav = activeNav || 'home';
+  currentShowTicker = Boolean(showTicker);
 
   renderHeader(currentActiveNav);
-  renderTicker(showTicker);
+  renderTicker(currentShowTicker);
   renderFooter();
   mountOverlayAndContainers();
   syncHudAndCart(wsStorage.getState());
   applyThemeToDom(wsStorage.getTheme());
+  syncLiveDateBadges(wsLiveMarket.getLiveMarketSnapshot());
   init3dCardTilt();
 
   if (!shellInitialized) {
@@ -949,6 +1015,14 @@ export function initShell({ activeNav = 'home', showTicker = true } = {}) {
     unsubscribeStorage = wsStorage.subscribe((nextState) => {
       syncHudAndCart(nextState);
     });
+
+    unsubscribeLive = wsLiveMarket.subscribeLiveMarket((liveSnap) => {
+      if (currentShowTicker) {
+        renderTicker(true, liveSnap);
+      }
+      syncLiveDateBadges(liveSnap);
+    });
+    wsLiveMarket.initLiveMarket();
 
     window.addEventListener('ws:theme-change', (ev) => {
       applyThemeToDom(ev.detail?.theme || wsStorage.getTheme());
@@ -991,11 +1065,15 @@ export function initShell({ activeNav = 'home', showTicker = true } = {}) {
 
   return {
     activeNav: currentActiveNav,
-    showTicker,
+    showTicker: currentShowTicker,
     destroySubscription: () => {
       if (unsubscribeStorage) {
         unsubscribeStorage();
         unsubscribeStorage = null;
+      }
+      if (unsubscribeLive) {
+        unsubscribeLive();
+        unsubscribeLive = null;
       }
     },
   };

@@ -408,6 +408,43 @@ html[data-theme="light"] .ws-spotlight-lockup {
   white-space: nowrap;
 }
 
+.ws-ticker-live-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--g-soft);
+  border: 1px solid var(--g2);
+  font-family: var(--font-brand);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--y);
+}
+
+#ws-ticker-refresh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surf);
+  color: var(--y);
+  font-size: 0.8rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color var(--ease), background-color var(--ease);
+}
+
+#ws-ticker-refresh:hover {
+  border-color: var(--g);
+  background: var(--g-soft);
+}
+
 .ws-ticker-track {
   display: flex;
   align-items: center;

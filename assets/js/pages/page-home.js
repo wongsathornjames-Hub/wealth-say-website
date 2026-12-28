@@ -2,13 +2,13 @@
  * Wealth Say — Home Hub (50/50 Interactive Newsroom + Playable Wealth Lab)
  */
 
-import { WS_CONFIG, fmtTHB } from '../core/ws-config.js';
+import { fmtTHB } from '../core/ws-config.js';
 import { wsStorage } from '../core/ws-storage.js';
 import { wsSfx } from '../core/ws-sfx.js';
 import { wsShareCard } from '../core/ws-share-card.js';
 import { initShell, openLeadModal, openProfileModal } from '../core/ws-shell.js';
+import { wsLiveMarket } from '../core/ws-live-market.js';
 import { CASE_STUDIES } from '../data/ws-data-articles.js';
-import { A1_SESSIONS } from '../data/ws-data-a1.js';
 import { mountGlobal6Orrery } from '../engines/ws-3d-engine.js';
 
 initShell({ activeNav: 'home', showTicker: true });
@@ -40,17 +40,18 @@ function syncSpotlight(state = wsStorage.getState()) {
 syncSpotlight();
 wsStorage.subscribe(syncSpotlight);
 
-// Populate Home A1 Snapshot (3 top rows)
-const pulseEl = document.getElementById('ws-home-pulse');
-if (pulseEl) {
-  const s08 = A1_SESSIONS[0];
+// Populate Home A1 Snapshot (reactive to live-a1.json)
+function renderHomePulse(a1Snap = wsLiveMarket.getLiveA1Snapshot()) {
+  const pulseEl = document.getElementById('ws-home-pulse');
+  if (!pulseEl || !a1Snap || !Array.isArray(a1Snap.sessions) || a1Snap.sessions.length === 0) return;
+  const s08 = a1Snap.sessions[0];
   pulseEl.innerHTML = s08.zone1
     .slice(0, 4)
     .map(
       (item) => `
         <div class="ws-home-item">
           <div style="min-width:0;">
-            <div class="ws-home-item-title">${escapeHtml(item.sym)}</div>
+            <div class="ws-home-item-title">${escapeHtml(item.sym)} · <span class="ws-champagne">${escapeHtml(item.val)}</span></div>
             <div class="ws-home-item-meta">${escapeHtml(item.note)}</div>
           </div>
           <span class="ws-home-item-delta ${item.tone === 'down' ? 'ws-down' : 'ws-up'}">${escapeHtml(item.delta)}</span>
@@ -59,6 +60,31 @@ if (pulseEl) {
     )
     .join('');
 }
+
+// Sync Drop #3 Gold Snapshot card with live-market.json
+function renderHomeGoldCard(marketSnap = wsLiveMarket.getLiveMarketSnapshot()) {
+  if (!marketSnap || !Array.isArray(marketSnap.tickers)) return;
+  const numEl = document.getElementById('ws-home-gold-num');
+  const capEl = document.getElementById('ws-home-gold-caption');
+  const thGold = marketSnap.tickers.find((t) => t.id === 'thgold');
+  const xau = marketSnap.tickers.find((t) => t.id === 'xauusd');
+
+  if (numEl && thGold) {
+    const sellPrice = Number(thGold.sellPrice || thGold.price);
+    if (Number.isFinite(sellPrice) && sellPrice > 0) {
+      numEl.textContent = `${Math.round(sellPrice).toLocaleString('en-US')} ฿`;
+    }
+  }
+  if (capEl && thGold && xau) {
+    const shortDate = String(marketSnap.updatedAtBkk || marketSnap.dataDateLabel || '').replace(/^ข้อมูล ณ\s*/, '');
+    capEl.textContent = `ทองคำแท่ง 96.5% ${thGold.changeText} คู่ XAUUSD ${xau.valueText} ณ ${shortDate}`;
+  }
+}
+
+renderHomePulse();
+renderHomeGoldCard();
+wsLiveMarket.subscribeLiveA1(renderHomePulse);
+wsLiveMarket.subscribeLiveMarket(renderHomeGoldCard);
 
 // Populate Top 3 Case Studies on Home
 const casesEl = document.getElementById('ws-home-cases');
@@ -115,6 +141,7 @@ if (shareBtn) {
   shareBtn.addEventListener('click', () => {
     const snap = wsStorage.getState();
     const rk = wsStorage.getRank(snap.profile.wealthIq);
+    const liveSnap = wsLiveMarket.getLiveMarketSnapshot();
     wsShareCard.openShareCardModal({
       kicker: 'WEALTH SAY · MEMBER CARD',
       title: 'บัตรประจำตัวนักวางแผนเชิงระบบ',
@@ -125,7 +152,7 @@ if (shareBtn) {
         { label: 'Daily Streak', value: `${snap.profile.streakDays} วัน`, tone: 'gold' },
         { label: 'ขอบเขต', value: 'Global-6', tone: 'gold' },
       ],
-      footnote: WS_CONFIG.brand.dataDateLabel,
+      footnote: liveSnap.dataDateLabel,
       isHypothetical: true,
       filename: 'wealth-say-profile-card.png',
     });

@@ -1,0 +1,51 @@
+name: Update Global-6 Live Market Data
+
+on:
+  schedule:
+    # Runs every 30 minutes automatically (UTC)
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-data-update
+  cancel-in-progress: false
+
+jobs:
+  update-market-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch latest Global-6 market snapshot
+        env:
+          TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+        run: python3 scripts/update_market_data.py
+
+      - name: Validate JSON feeds
+        run: |
+          python3 -c "import json; json.load(open('assets/data/live-market.json')); json.load(open('assets/data/live-a1.json')); print('JSON OK')"
+
+      - name: Commit and push updated market data
+        run: |
+          if git diff --quiet assets/data/; then
+            echo "No market data changes to commit."
+            exit 0
+          fi
+          git config user.name "wealth-say-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add assets/data/live-market.json assets/data/live-a1.json
+          git commit -m "chore(data): update live Global-6 market snapshot [auto]"
+          git pull --rebase origin main
+          git push origin main

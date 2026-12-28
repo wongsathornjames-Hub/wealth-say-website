@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "updatedAtIso": "2026-12-28T09:45:00Z",
+  "updatedAtBkk": "28 ธ.ค. 2026 · 16:45 น.",
+  "dataDateLabel": "ข้อมูล ณ 28 ธ.ค. 2026 · 16:45 น.",
+  "dataDateShort": "28 ธ.ค. 2026",
+  "dataDateIso": "2026-12-28",
+  "sourceLabel": "Market Snapshot · อัปเดตอัตโนมัติทุก 30 นาที + สตรีมคริปโตสด",
+  "tickers": [
+    {
+      "id": "sp500",
+      "cat": "us",
+      "symbol": "S&P 500",
+      "price": 7430.93,
+      "valueText": "7,430.93",
+      "changePct": 0.71,
+      "changeText": "+0.71%",
+      "tone": "up",
+      "note": "ปิด 24 ธ.ค. 2026 (เปิดคืนนี้ 28 ธ.ค.)"
+    },
+    {
+      "id": "ndx",
+      "cat": "us",
+      "symbol": "Nasdaq-100",
+      "price": 28003.51,
+      "valueText": "28,003.51",
+      "changePct": 0.5,
+      "changeText": "+0.50%",
+      "tone": "up",
+      "note": "ปิด 24 ธ.ค. 2026 (เปิดคืนนี้ 28 ธ.ค.)"
+    },
+    {
+      "id": "dow",
+      "cat": "us",
+      "symbol": "Dow Jones",
+      "price": 50539.15,
+      "valueText": "50,539.15",
+      "changePct": 0.86,
+      "changeText": "+0.86%",
+      "tone": "up",
+      "note": "ปิด 24 ธ.ค. 2026 (เปิดคืนนี้ 28 ธ.ค.)"
+    },
+    {
+      "id": "nvda",
+      "cat": "ai",
+      "symbol": "NVDA",
+      "price": 141.83,
+      "valueText": "$141.83",
+      "changePct": 0.72,
+      "changeText": "+0.72%",
+      "tone": "up",
+      "note": "ปิด 24 ธ.ค. 2026 · จับตากฎคุมชิป AI จีน"
+    },
+    {
+      "id": "hsi",
+      "cat": "china",
+      "symbol": "Hang Seng",
+      "price": 22383.55,
+      "valueText": "22,383.55",
+      "changePct": -1.38,
+      "changeText": "-1.38%",
+      "tone": "down",
+      "note": "ปิด 28 ธ.ค. 2026 · กังวลคุมชิป AI"
+    },
+    {
+      "id": "ssec",
+      "cat": "china",
+      "symbol": "Shanghai",
+      "price": 3553.67,
+      "valueText": "3,553.67",
+      "changePct": -0.11,
+      "changeText": "-0.11%",
+      "tone": "down",
+      "note": "ปิด 28 ธ.ค. 2026"
+    },
+    {
+      "id": "xauusd",
+      "cat": "gold",
+      "symbol": "XAUUSD",
+      "price": 3601.0,
+      "valueText": "$3,601.00/oz",
+      "changePct": -0.5,
+      "changeText": "-0.50%",
+      "thGoldBar": "ทองแท่ง 96.5% 58,000 / 58,200 บาท (-300 บาท)",
+      "tone": "down",
+      "note": "28 ธ.ค. 2026 · US10Y 5.02% กดดัน"
+    },
+    {
+      "id": "thgold",
+      "cat": "gold",
+      "symbol": "ทองแท่ง 96.5%",
+      "price": 58200,
+      "buyPrice": 58000,
+      "sellPrice": 58200,
+      "valueText": "58,000 / 58,200 บาท",
+      "changePct": null,
+      "changeText": "(-300 บาท)",
+      "tone": "down",
+      "note": "28 ธ.ค. 2026 · สมาคมค้าทองคำ"
+    },
+    {
+      "id": "brent",
+      "cat": "oil",
+      "symbol": "Brent",
+      "price": 90.77,
+      "valueText": "$90.77/bbl",
+      "changePct": 0.3,
+      "changeText": "+0.30%",
+      "tone": "up",
+      "note": "28 ธ.ค. 2026 · เสี่ยงอุปทานตะวันออกกลาง"
+    },
+    {
+      "id": "wti",
+      "cat": "oil",
+      "symbol": "WTI",
+      "price": 81.14,
+      "valueText": "$81.14/bbl",
+      "changePct": 0.3,
+      "changeText": "+0.30%",
+      "tone": "up",
+      "note": "28 ธ.ค. 2026"
+    },
+    {
+      "id": "btc",
+      "cat": "crypto",
+      "symbol": "BTC",
+      "price": 48579.18,
+      "valueText": "$48,579",
+      "changePct": -2.31,
+      "changeText": "-2.31%",
+      "tone": "down",
+      "note": "28 ธ.ค. 2026 · หลุดแนว $50,000"
+    },
+    {
+      "id": "eth",
+      "cat": "crypto",
+      "symbol": "ETH",
+      "price": 1536.86,
+      "valueText": "$1,536.86",
+      "changePct": -3.8,
+      "changeText": "-3.80%",
+      "tone": "down",
+      "note": "28 ธ.ค. 2026"
+    }
+  ],
+  "macroSnapshot": {
+    "asOf": "28 ธ.ค. 2026 · 16:45 น.",
+    "fedRate": "จับตา FOMC Minutes 30 ธ.ค.",
+    "bojRate": "1.50%",
+    "ecbRate": "2.75%",
+    "us10y": "5.02%",
+    "dxy": "106.11",
+    "vix": "14.82",
+    "derivativesPendingLabel": "รออัปเดตข้อมูลอนุพันธ์"
+  }
+}

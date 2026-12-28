@@ -7,6 +7,7 @@
 
 import { WS_CONFIG } from '../core/ws-config.js';
 import { wsSfx } from '../core/ws-sfx.js';
+import { wsLiveMarket } from '../core/ws-live-market.js';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -156,8 +157,9 @@ function getStudioPalette(theme) {
   };
 }
 
-function buildGlobal6Nodes() {
-  const tickerById = new Map(WS_CONFIG.tickers.map((t) => [t.id, t]));
+function buildGlobal6Nodes(tickers = wsLiveMarket.getLiveMarketSnapshot().tickers) {
+  const sourceTickers = Array.isArray(tickers) && tickers.length > 0 ? tickers : WS_CONFIG.tickers;
+  const tickerById = new Map(sourceTickers.map((t) => [t.id, t]));
   const specs = [
     { cat: 'us', tickerId: 'sp500', short: 'US', radius: 1.92, tiltX: 0.42, tiltZ: 0.14, phase: 0.35, speed: 0.16, href: './newsroom.html' },
     { cat: 'ai', tickerId: 'nvda', short: 'AI', radius: 1.62, tiltX: -0.52, tiltZ: 0.34, phase: 1.55, speed: 0.21, href: './newsroom.html?slug=jensen-huang-11-day-comeback#ws-article-reader' },
@@ -168,7 +170,7 @@ function buildGlobal6Nodes() {
   ];
 
   return specs.map((sp) => {
-    const t = tickerById.get(sp.tickerId) || WS_CONFIG.tickers[0];
+    const t = tickerById.get(sp.tickerId) || sourceTickers[0];
     const meta = WS_CONFIG.global6Meta[sp.cat] || { labelTh: sp.short, shortEn: sp.short };
     return {
       ...sp,
@@ -821,6 +823,26 @@ export function mountGlobal6Orrery(containerEl, options = {}) {
     intersectObserver.observe(viewportEl);
   }
 
+  const unsubLive = wsLiveMarket.subscribeLiveMarket((snap) => {
+    if (destroyed || !snap || !Array.isArray(snap.tickers)) return;
+    const byId = new Map(snap.tickers.map((t) => [t.id, t]));
+    for (const node of nodes) {
+      const t = byId.get(node.tickerId);
+      if (!t) continue;
+      node.symbol = t.symbol;
+      node.valueText = t.valueText;
+      node.changeText = t.changeText;
+      node.tone = t.tone === 'down' ? 'down' : 'up';
+      node.note = t.thGoldBar || t.note || '';
+      const pillBtn = containerEl.querySelector(`[data-node-cat="${node.cat}"]`);
+      if (pillBtn) {
+        pillBtn.classList.toggle('is-down', node.tone === 'down');
+      }
+    }
+    renderReadout();
+    drawScene(performance.now());
+  });
+
   renderReadout();
   resizeCanvas();
   ensureLoop();
@@ -844,6 +866,7 @@ export function mountGlobal6Orrery(containerEl, options = {}) {
     }),
     destroy: () => {
       destroyed = true;
+      if (typeof unsubLive === 'function') unsubLive();
       if (rafId) window.cancelAnimationFrame(rafId);
       if (resizeObserver) resizeObserver.disconnect();
       if (intersectObserver) intersectObserver.disconnect();
