@@ -31,7 +31,19 @@ function findSku(skuId) {
   return WS_CONFIG.playbookSkus.find((s) => s.id === skuId) || WS_CONFIG.playbookSkus[0];
 }
 
-let activeSessionId = '08:00';
+function getInitialSessionId() {
+  try {
+    const now = new Date();
+    const bkkHours = (now.getUTCHours() + 7) % 24;
+    if (bkkHours >= 5 && bkkHours < 14) return '08:00';
+    if (bkkHours >= 14 && bkkHours < 19) return '16:00';
+    return '20:00';
+  } catch {
+    return '08:00';
+  }
+}
+
+let activeSessionId = getInitialSessionId();
 let activeCategory = 'all';
 let activeSlug = CASE_STUDIES[0].slug;
 let radarContainerRef = null;
