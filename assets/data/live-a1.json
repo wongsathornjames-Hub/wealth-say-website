@@ -1,12 +1,12 @@
 {
   "version": 1,
   "dataDate": "ข้อมูล ณ 30 ธ.ค. 2026 · 08:00 น.",
-  "updatedAtIso": "2026-12-30T01:00:00Z",
+  "updatedAtIso": "2026-12-30T01:10:50Z",
   "quantGlossary": [
     {
       "id": "dxy",
       "term": "DXY",
-      "valueText": "106.82",
+      "valueText": "106.76",
       "tone": "gold",
       "hint": "ดัชนีค่าเงินดอลลาร์สหรัฐฯ",
       "titleTh": "ดัชนีดอลลาร์สหรัฐฯ (DXY)",
@@ -16,7 +16,7 @@
     {
       "id": "us10y",
       "term": "US10Y",
-      "valueText": "5.07%",
+      "valueText": "5.06%",
       "tone": "loss",
       "hint": "ผลตอบแทนพันธบัตรสหรัฐฯ 10 ปี",
       "titleTh": "US 10-Year Treasury Yield (US10Y)",
@@ -26,7 +26,7 @@
     {
       "id": "vix",
       "term": "VIX",
-      "valueText": "15.63",
+      "valueText": "15.55",
       "tone": "gold",
       "hint": "ดัชนีความผันผวนตลาดหุ้นสหรัฐฯ",
       "titleTh": "CBOE Volatility Index (VIX)",
