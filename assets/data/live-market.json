@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "updatedAtIso": "2026-12-31T02:54:10Z",
-  "updatedAtBkk": "31 ธ.ค. 2026 · 09:54 น.",
-  "dataDateLabel": "ข้อมูล ณ 31 ธ.ค. 2026 · 09:54 น.",
+  "updatedAtIso": "2026-12-31T09:00:00Z",
+  "updatedAtBkk": "31 ธ.ค. 2026 · 16:00 น.",
+  "dataDateLabel": "ข้อมูล ณ 31 ธ.ค. 2026 · 16:00 น.",
   "dataDateShort": "31 ธ.ค. 2026",
   "dataDateIso": "2026-12-31",
   "sourceLabel": "Market Snapshot · อัปเดตอัตโนมัติทุก 30 นาที + สตรีมคริปโตสด",
   "macroSnapshot": {
-    "asOf": "31 ธ.ค. 2026 · 09:54 น.",
+    "asOf": "31 ธ.ค. 2026 · 16:00 น.",
     "fedRate": "รายงาน FOMC Minutes ชี้เฟดอาจคงดอกเบี้ยสูงนานขึ้น",
     "bojRate": "1.50%",
     "ecbRate": "2.75%",
@@ -26,7 +26,7 @@
       "changePct": -0.84,
       "changeText": "-0.84%",
       "tone": "down",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 09:54 น."
+      "note": "อัปเดต 31 ธ.ค. 2026 · 16:00 น."
     },
     {
       "id": "ndx",
@@ -37,7 +37,7 @@
       "changePct": -0.72,
       "changeText": "-0.72%",
       "tone": "down",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 09:54 น."
+      "note": "อัปเดต 31 ธ.ค. 2026 · 16:00 น."
     },
     {
       "id": "dow",
@@ -48,7 +48,7 @@
       "changePct": -0.98,
       "changeText": "-0.98%",
       "tone": "down",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 09:54 น."
+      "note": "อัปเดต 31 ธ.ค. 2026 · 16:00 น."
     },
     {
       "id": "nvda",
@@ -59,29 +59,29 @@
       "changePct": -2.46,
       "changeText": "-2.46%",
       "tone": "down",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 09:54 น."
+      "note": "อัปเดต 31 ธ.ค. 2026 · 16:00 น."
     },
     {
       "id": "hsi",
       "cat": "china",
       "symbol": "Hang Seng",
-      "price": 22635.68,
-      "valueText": "22,635.68",
-      "changePct": -0.39,
-      "changeText": "-0.39%",
-      "tone": "down",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 09:54 น."
+      "price": 22773.48,
+      "valueText": "22,773.48",
+      "changePct": 0.22,
+      "changeText": "+0.22%",
+      "tone": "up",
+      "note": "อัปเดต 31 ธ.ค. 2026 · 16:00 น. · ปิดตลาดครึ่งวันส่งท้ายปี"
     },
     {
       "id": "ssec",
       "cat": "china",
       "symbol": "Shanghai",
-      "price": 3582.7,
-      "valueText": "3,582.70",
-      "changePct": -0.02,
-      "changeText": "-0.02%",
-      "tone": "down",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 09:54 น."
+      "price": 3589.09,
+      "valueText": "3,589.09",
+      "changePct": 0.15,
+      "changeText": "+0.15%",
+      "tone": "up",
+      "note": "อัปเดต 31 ธ.ค. 2026 · 16:00 น. · ปิดตลาดส่งท้ายปี"
     },
     {
       "id": "xauusd",
@@ -91,9 +91,9 @@
       "valueText": "$3,564.08/oz",
       "changePct": 1.1,
       "changeText": "+1.10%",
-      "thGoldBar": "ทองแท่ง 96.5% 57,100 / 57,300 บาท (คงที่)",
+      "thGoldBar": "ทองแท่ง 96.5% 57,100 / 57,300 บาท (ทรงตัวรอบบ่าย)",
       "tone": "up",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 09:54 น."
+      "note": "อัปเดต 31 ธ.ค. 2026 · 16:00 น."
     },
     {
       "id": "thgold",
@@ -103,21 +103,21 @@
       "buyPrice": 57100,
       "sellPrice": 57300,
       "valueText": "57,100 / 57,300 บาท",
-      "changePct": -1.38,
-      "changeText": "(คงที่)",
+      "changePct": 0.0,
+      "changeText": "(ทรงตัวรอบบ่าย)",
       "tone": "up",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 09:54 น. · สมาคมค้าทองคำ"
+      "note": "อัปเดต 31 ธ.ค. 2026 · 16:00 น. · สมาคมค้าทองคำ"
     },
     {
       "id": "brent",
       "cat": "oil",
       "symbol": "Brent",
-      "price": 86.86,
-      "valueText": "$86.86/bbl",
+      "price": 87.5,
+      "valueText": "$87.50/bbl",
       "changePct": 3.01,
       "changeText": "+3.01%",
       "tone": "up",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 09:54 น."
+      "note": "อัปเดต 31 ธ.ค. 2026 · 16:00 น."
     },
     {
       "id": "wti",
@@ -128,7 +128,7 @@
       "changePct": 3.12,
       "changeText": "+3.12%",
       "tone": "up",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 09:54 น."
+      "note": "อัปเดต 31 ธ.ค. 2026 · 16:00 น."
     },
     {
       "id": "btc",
@@ -139,7 +139,7 @@
       "changePct": 6.11,
       "changeText": "+6.11%",
       "tone": "up",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 09:54 น."
+      "note": "อัปเดต 31 ธ.ค. 2026 · 16:00 น."
     },
     {
       "id": "eth",
@@ -150,7 +150,7 @@
       "changePct": 7.04,
       "changeText": "+7.04%",
       "tone": "up",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 09:54 น."
+      "note": "อัปเดต 31 ธ.ค. 2026 · 16:00 น."
     }
   ]
 }
