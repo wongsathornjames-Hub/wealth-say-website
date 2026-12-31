@@ -1,18 +1,18 @@
 {
   "version": 1,
-  "updatedAtIso": "2026-12-31T01:05:00Z",
-  "updatedAtBkk": "31 ธ.ค. 2026 · 08:00 น.",
-  "dataDateLabel": "ข้อมูล ณ 31 ธ.ค. 2026 · 08:00 น.",
+  "updatedAtIso": "2026-12-31T02:54:10Z",
+  "updatedAtBkk": "31 ธ.ค. 2026 · 09:54 น.",
+  "dataDateLabel": "ข้อมูล ณ 31 ธ.ค. 2026 · 09:54 น.",
   "dataDateShort": "31 ธ.ค. 2026",
   "dataDateIso": "2026-12-31",
   "sourceLabel": "Market Snapshot · อัปเดตอัตโนมัติทุก 30 นาที + สตรีมคริปโตสด",
   "macroSnapshot": {
-    "asOf": "31 ธ.ค. 2026 · 08:00 น.",
+    "asOf": "31 ธ.ค. 2026 · 09:54 น.",
     "fedRate": "รายงาน FOMC Minutes ชี้เฟดอาจคงดอกเบี้ยสูงนานขึ้น",
     "bojRate": "1.50%",
     "ecbRate": "2.75%",
     "us10y": "5.08%",
-    "dxy": "106.95",
+    "dxy": "106.96",
     "vix": "16.82",
     "derivativesPendingLabel": "รออัปเดตข้อมูลอนุพันธ์"
   },
@@ -26,7 +26,7 @@
       "changePct": -0.84,
       "changeText": "-0.84%",
       "tone": "down",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 08:00 น."
+      "note": "อัปเดต 31 ธ.ค. 2026 · 09:54 น."
     },
     {
       "id": "ndx",
@@ -37,7 +37,7 @@
       "changePct": -0.72,
       "changeText": "-0.72%",
       "tone": "down",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 08:00 น."
+      "note": "อัปเดต 31 ธ.ค. 2026 · 09:54 น."
     },
     {
       "id": "dow",
@@ -48,7 +48,7 @@
       "changePct": -0.98,
       "changeText": "-0.98%",
       "tone": "down",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 08:00 น."
+      "note": "อัปเดต 31 ธ.ค. 2026 · 09:54 น."
     },
     {
       "id": "nvda",
@@ -59,98 +59,98 @@
       "changePct": -2.46,
       "changeText": "-2.46%",
       "tone": "down",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 08:00 น."
+      "note": "อัปเดต 31 ธ.ค. 2026 · 09:54 น."
     },
     {
       "id": "hsi",
       "cat": "china",
       "symbol": "Hang Seng",
-      "price": 22723.81,
-      "valueText": "22,723.81",
-      "changePct": 1.01,
-      "changeText": "+1.01%",
-      "tone": "up",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 08:00 น."
+      "price": 22635.68,
+      "valueText": "22,635.68",
+      "changePct": -0.39,
+      "changeText": "-0.39%",
+      "tone": "down",
+      "note": "อัปเดต 31 ธ.ค. 2026 · 09:54 น."
     },
     {
       "id": "ssec",
       "cat": "china",
       "symbol": "Shanghai",
-      "price": 3583.57,
-      "valueText": "3,583.57",
-      "changePct": 0.59,
-      "changeText": "+0.59%",
-      "tone": "up",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 08:00 น."
+      "price": 3582.7,
+      "valueText": "3,582.70",
+      "changePct": -0.02,
+      "changeText": "-0.02%",
+      "tone": "down",
+      "note": "อัปเดต 31 ธ.ค. 2026 · 09:54 น."
     },
     {
       "id": "xauusd",
       "cat": "gold",
       "symbol": "XAUUSD",
-      "price": 3525.2,
-      "valueText": "$3,525.20/oz",
-      "changePct": -0.54,
-      "changeText": "-0.54%",
-      "thGoldBar": "ทองแท่ง 96.5% 57,050 / 57,250 บาท (คงที่)",
-      "tone": "down",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 08:00 น."
+      "price": 3564.08,
+      "valueText": "$3,564.08/oz",
+      "changePct": 1.1,
+      "changeText": "+1.10%",
+      "thGoldBar": "ทองแท่ง 96.5% 57,100 / 57,300 บาท (คงที่)",
+      "tone": "up",
+      "note": "อัปเดต 31 ธ.ค. 2026 · 09:54 น."
     },
     {
       "id": "thgold",
       "cat": "gold",
       "symbol": "ทองแท่ง 96.5%",
-      "price": 57250,
-      "buyPrice": 57050,
-      "sellPrice": 57250,
-      "valueText": "57,050 / 57,250 บาท",
+      "price": 57300,
+      "buyPrice": 57100,
+      "sellPrice": 57300,
+      "valueText": "57,100 / 57,300 บาท",
       "changePct": -1.38,
       "changeText": "(คงที่)",
       "tone": "up",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 08:00 น. · สมาคมค้าทองคำ"
+      "note": "อัปเดต 31 ธ.ค. 2026 · 09:54 น. · สมาคมค้าทองคำ"
     },
     {
       "id": "brent",
       "cat": "oil",
       "symbol": "Brent",
-      "price": 87.08,
-      "valueText": "$87.08/bbl",
-      "changePct": -2.56,
-      "changeText": "-2.56%",
-      "tone": "down",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 08:00 น."
+      "price": 86.86,
+      "valueText": "$86.86/bbl",
+      "changePct": 3.01,
+      "changeText": "+3.01%",
+      "tone": "up",
+      "note": "อัปเดต 31 ธ.ค. 2026 · 09:54 น."
     },
     {
       "id": "wti",
       "cat": "oil",
       "symbol": "WTI",
-      "price": 77.43,
-      "valueText": "$77.43/bbl",
-      "changePct": -1.9,
-      "changeText": "-1.90%",
-      "tone": "down",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 08:00 น."
+      "price": 78.74,
+      "valueText": "$78.74/bbl",
+      "changePct": 3.12,
+      "changeText": "+3.12%",
+      "tone": "up",
+      "note": "อัปเดต 31 ธ.ค. 2026 · 09:54 น."
     },
     {
       "id": "btc",
       "cat": "crypto",
       "symbol": "BTC",
-      "price": 48634.0,
-      "valueText": "$48,634",
-      "changePct": 0.15,
-      "changeText": "+0.15%",
+      "price": 51000.0,
+      "valueText": "$51,000",
+      "changePct": 6.11,
+      "changeText": "+6.11%",
       "tone": "up",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 08:00 น."
+      "note": "อัปเดต 31 ธ.ค. 2026 · 09:54 น."
     },
     {
       "id": "eth",
       "cat": "crypto",
       "symbol": "ETH",
-      "price": 1576.31,
-      "valueText": "$1,576.31",
-      "changePct": 0.25,
-      "changeText": "+0.25%",
+      "price": 1648.76,
+      "valueText": "$1,648.76",
+      "changePct": 7.04,
+      "changeText": "+7.04%",
       "tone": "up",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 08:00 น."
+      "note": "อัปเดต 31 ธ.ค. 2026 · 09:54 น."
     }
   ]
 }
