@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "updatedAtIso": "2026-12-31T17:59:59Z",
-  "updatedAtBkk": "1 ม.ค. 2027 · 00:59 น.",
-  "dataDateLabel": "ข้อมูล ณ 1 ม.ค. 2027 · 00:59 น.",
+  "updatedAtIso": "2026-12-31T23:24:38Z",
+  "updatedAtBkk": "1 ม.ค. 2027 · 06:24 น.",
+  "dataDateLabel": "ข้อมูล ณ 1 ม.ค. 2027 · 06:24 น.",
   "dataDateShort": "1 ม.ค. 2027",
   "dataDateIso": "2027-01-01",
   "sourceLabel": "Market Snapshot · อัปเดตอัตโนมัติทุก 30 นาที + สตรีมคริปโตสด",
   "macroSnapshot": {
-    "asOf": "1 ม.ค. 2027 · 00:59 น.",
-    "dxy": "107.38",
+    "asOf": "1 ม.ค. 2027 · 06:24 น.",
+    "dxy": "107.45",
     "us10y": "5.20%",
-    "vix": "19.07",
+    "vix": "17.69",
     "fedRate": "รายงาน FOMC Minutes ชี้เฟดอาจคงดอกเบี้ยสูงนานขึ้น",
     "ecbRate": "2.75%",
     "bojRate": "1.50%",
@@ -21,45 +21,45 @@
       "id": "sp500",
       "cat": "us",
       "symbol": "S&P 500",
-      "price": 7236.26,
-      "valueText": "7,236.26",
-      "changePct": -1.3,
-      "changeText": "-1.30%",
+      "price": 7265.61,
+      "valueText": "7,265.61",
+      "changePct": -0.9,
+      "changeText": "-0.90%",
       "tone": "down",
-      "note": "อัปเดต 1 ม.ค. 2027 · 00:59 น."
+      "note": "อัปเดต 1 ม.ค. 2027 · 06:24 น."
     },
     {
       "id": "ndx",
       "cat": "us",
       "symbol": "Nasdaq-100",
-      "price": 27112.24,
-      "valueText": "27,112.24",
-      "changePct": -1.61,
-      "changeText": "-1.61%",
+      "price": 27264.36,
+      "valueText": "27,264.36",
+      "changePct": -1.06,
+      "changeText": "-1.06%",
       "tone": "down",
-      "note": "อัปเดต 1 ม.ค. 2027 · 00:59 น."
+      "note": "อัปเดต 1 ม.ค. 2027 · 06:24 น."
     },
     {
       "id": "dow",
       "cat": "us",
       "symbol": "Dow Jones",
-      "price": 49350.35,
-      "valueText": "49,350.35",
-      "changePct": -1.23,
-      "changeText": "-1.23%",
+      "price": 49520.78,
+      "valueText": "49,520.78",
+      "changePct": -0.88,
+      "changeText": "-0.88%",
       "tone": "down",
-      "note": "อัปเดต 1 ม.ค. 2027 · 00:59 น."
+      "note": "อัปเดต 1 ม.ค. 2027 · 06:24 น."
     },
     {
       "id": "nvda",
       "cat": "ai",
       "symbol": "NVDA",
-      "price": 134.6,
-      "valueText": "$134.60",
-      "changePct": -1.51,
-      "changeText": "-1.51%",
+      "price": 134.85,
+      "valueText": "$134.85",
+      "changePct": -1.33,
+      "changeText": "-1.33%",
       "tone": "down",
-      "note": "อัปเดต 1 ม.ค. 2027 · 00:59 น."
+      "note": "อัปเดต 1 ม.ค. 2027 · 06:24 น."
     },
     {
       "id": "hsi",
@@ -70,7 +70,7 @@
       "changePct": 0.22,
       "changeText": "+0.22%",
       "tone": "up",
-      "note": "อัปเดต 1 ม.ค. 2027 · 00:59 น."
+      "note": "อัปเดต 1 ม.ค. 2027 · 06:24 น."
     },
     {
       "id": "ssec",
@@ -81,19 +81,19 @@
       "changePct": 0.76,
       "changeText": "+0.76%",
       "tone": "up",
-      "note": "อัปเดต 1 ม.ค. 2027 · 00:59 น."
+      "note": "อัปเดต 1 ม.ค. 2027 · 06:24 น."
     },
     {
       "id": "xauusd",
       "cat": "gold",
       "symbol": "XAUUSD",
-      "price": 3572.19,
-      "valueText": "$3,572.19/oz",
-      "changePct": 1.33,
-      "changeText": "+1.33%",
+      "price": 3577.33,
+      "valueText": "$3,577.33/oz",
+      "changePct": -0.01,
+      "changeText": "-0.01%",
       "thGoldBar": "ทองแท่ง 96.5% 57,300 / 57,500 บาท (คงที่)",
-      "tone": "up",
-      "note": "อัปเดต 1 ม.ค. 2027 · 00:59 น."
+      "tone": "down",
+      "note": "อัปเดต 1 ม.ค. 2027 · 06:24 น."
     },
     {
       "id": "thgold",
@@ -106,51 +106,51 @@
       "changePct": 0.44,
       "changeText": "(คงที่)",
       "tone": "up",
-      "note": "อัปเดต 1 ม.ค. 2027 · 00:59 น. · สมาคมค้าทองคำ"
+      "note": "อัปเดต 1 ม.ค. 2027 · 06:24 น. · สมาคมค้าทองคำ"
     },
     {
       "id": "brent",
       "cat": "oil",
       "symbol": "Brent",
-      "price": 89.87,
-      "valueText": "$89.87/bbl",
-      "changePct": 6.58,
-      "changeText": "+6.58%",
+      "price": 90.15,
+      "valueText": "$90.15/bbl",
+      "changePct": 6.91,
+      "changeText": "+6.91%",
       "tone": "up",
-      "note": "อัปเดต 1 ม.ค. 2027 · 00:59 น."
+      "note": "อัปเดต 1 ม.ค. 2027 · 06:24 น."
     },
     {
       "id": "wti",
       "cat": "oil",
       "symbol": "WTI",
-      "price": 80.93,
-      "valueText": "$80.93/bbl",
-      "changePct": 5.98,
-      "changeText": "+5.98%",
+      "price": 80.64,
+      "valueText": "$80.64/bbl",
+      "changePct": 5.61,
+      "changeText": "+5.61%",
       "tone": "up",
-      "note": "อัปเดต 1 ม.ค. 2027 · 00:59 น."
+      "note": "อัปเดต 1 ม.ค. 2027 · 06:24 น."
     },
     {
       "id": "btc",
       "cat": "crypto",
       "symbol": "BTC",
-      "price": 49038.0,
-      "valueText": "$49,038",
-      "changePct": 1.41,
-      "changeText": "+1.41%",
-      "tone": "up",
-      "note": "อัปเดต 1 ม.ค. 2027 · 00:59 น."
+      "price": 49260.0,
+      "valueText": "$49,260",
+      "changePct": -1.0,
+      "changeText": "-1.00%",
+      "tone": "down",
+      "note": "อัปเดต 1 ม.ค. 2027 · 06:24 น."
     },
     {
       "id": "eth",
       "cat": "crypto",
       "symbol": "ETH",
-      "price": 1578.7,
-      "valueText": "$1,578.70",
-      "changePct": 1.39,
-      "changeText": "+1.39%",
+      "price": 1595.33,
+      "valueText": "$1,595.33",
+      "changePct": 0.76,
+      "changeText": "+0.76%",
       "tone": "up",
-      "note": "อัปเดต 1 ม.ค. 2027 · 00:59 น."
+      "note": "อัปเดต 1 ม.ค. 2027 · 06:24 น."
     }
   ]
 }
