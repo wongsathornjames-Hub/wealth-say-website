@@ -1,14 +1,14 @@
 {
   "version": 1,
-  "updatedAtIso": "2026-12-30T22:18:30Z",
-  "updatedAtBkk": "31 ธ.ค. 2026 · 05:18 น.",
-  "dataDateLabel": "ข้อมูล ณ 31 ธ.ค. 2026 · 05:18 น.",
+  "updatedAtIso": "2026-12-31T01:05:00Z",
+  "updatedAtBkk": "31 ธ.ค. 2026 · 08:00 น.",
+  "dataDateLabel": "ข้อมูล ณ 31 ธ.ค. 2026 · 08:00 น.",
   "dataDateShort": "31 ธ.ค. 2026",
   "dataDateIso": "2026-12-31",
   "sourceLabel": "Market Snapshot · อัปเดตอัตโนมัติทุก 30 นาที + สตรีมคริปโตสด",
   "macroSnapshot": {
-    "asOf": "31 ธ.ค. 2026 · 05:18 น.",
-    "fedRate": "จับตา FOMC Minutes คืนนี้ (ตี 2 เวลาไทย)",
+    "asOf": "31 ธ.ค. 2026 · 08:00 น.",
+    "fedRate": "รายงาน FOMC Minutes ชี้เฟดอาจคงดอกเบี้ยสูงนานขึ้น",
     "bojRate": "1.50%",
     "ecbRate": "2.75%",
     "us10y": "5.08%",
@@ -26,7 +26,7 @@
       "changePct": -0.84,
       "changeText": "-0.84%",
       "tone": "down",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 05:18 น."
+      "note": "อัปเดต 31 ธ.ค. 2026 · 08:00 น."
     },
     {
       "id": "ndx",
@@ -37,7 +37,7 @@
       "changePct": -0.72,
       "changeText": "-0.72%",
       "tone": "down",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 05:18 น."
+      "note": "อัปเดต 31 ธ.ค. 2026 · 08:00 น."
     },
     {
       "id": "dow",
@@ -48,7 +48,7 @@
       "changePct": -0.98,
       "changeText": "-0.98%",
       "tone": "down",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 05:18 น."
+      "note": "อัปเดต 31 ธ.ค. 2026 · 08:00 น."
     },
     {
       "id": "nvda",
@@ -59,7 +59,7 @@
       "changePct": -2.46,
       "changeText": "-2.46%",
       "tone": "down",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 05:18 น."
+      "note": "อัปเดต 31 ธ.ค. 2026 · 08:00 น."
     },
     {
       "id": "hsi",
@@ -70,7 +70,7 @@
       "changePct": 1.01,
       "changeText": "+1.01%",
       "tone": "up",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 05:18 น."
+      "note": "อัปเดต 31 ธ.ค. 2026 · 08:00 น."
     },
     {
       "id": "ssec",
@@ -81,19 +81,19 @@
       "changePct": 0.59,
       "changeText": "+0.59%",
       "tone": "up",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 05:18 น."
+      "note": "อัปเดต 31 ธ.ค. 2026 · 08:00 น."
     },
     {
       "id": "xauusd",
       "cat": "gold",
       "symbol": "XAUUSD",
-      "price": 3536.3,
-      "valueText": "$3,536.30/oz",
-      "changePct": 0.31,
-      "changeText": "+0.31%",
+      "price": 3525.2,
+      "valueText": "$3,525.20/oz",
+      "changePct": -0.54,
+      "changeText": "-0.54%",
       "thGoldBar": "ทองแท่ง 96.5% 57,050 / 57,250 บาท (คงที่)",
-      "tone": "up",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 05:18 น."
+      "tone": "down",
+      "note": "อัปเดต 31 ธ.ค. 2026 · 08:00 น."
     },
     {
       "id": "thgold",
@@ -106,7 +106,7 @@
       "changePct": -1.38,
       "changeText": "(คงที่)",
       "tone": "up",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 05:18 น. · สมาคมค้าทองคำ"
+      "note": "อัปเดต 31 ธ.ค. 2026 · 08:00 น. · สมาคมค้าทองคำ"
     },
     {
       "id": "brent",
@@ -117,7 +117,7 @@
       "changePct": -2.56,
       "changeText": "-2.56%",
       "tone": "down",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 05:18 น."
+      "note": "อัปเดต 31 ธ.ค. 2026 · 08:00 น."
     },
     {
       "id": "wti",
@@ -128,29 +128,29 @@
       "changePct": -1.9,
       "changeText": "-1.90%",
       "tone": "down",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 05:18 น."
+      "note": "อัปเดต 31 ธ.ค. 2026 · 08:00 น."
     },
     {
       "id": "btc",
       "cat": "crypto",
       "symbol": "BTC",
-      "price": 49679.0,
-      "valueText": "$49,679",
-      "changePct": 3.18,
-      "changeText": "+3.18%",
+      "price": 48634.0,
+      "valueText": "$48,634",
+      "changePct": 0.15,
+      "changeText": "+0.15%",
       "tone": "up",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 05:18 น."
+      "note": "อัปเดต 31 ธ.ค. 2026 · 08:00 น."
     },
     {
       "id": "eth",
       "cat": "crypto",
       "symbol": "ETH",
-      "price": 1588.76,
-      "valueText": "$1,588.76",
-      "changePct": 3.15,
-      "changeText": "+3.15%",
+      "price": 1576.31,
+      "valueText": "$1,576.31",
+      "changePct": 0.25,
+      "changeText": "+0.25%",
       "tone": "up",
-      "note": "อัปเดต 31 ธ.ค. 2026 · 05:18 น."
+      "note": "อัปเดต 31 ธ.ค. 2026 · 08:00 น."
     }
   ]
 }
