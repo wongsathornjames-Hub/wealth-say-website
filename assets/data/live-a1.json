@@ -1,12 +1,12 @@
 {
   "version": 1,
   "dataDate": "ข้อมูล ณ 1 ม.ค. 2027 · 08:00 น.",
-  "updatedAtIso": "2027-01-01T01:00:00Z",
+  "updatedAtIso": "2027-01-01T03:54:27Z",
   "quantGlossary": [
     {
       "id": "dxy",
       "term": "DXY",
-      "valueText": "107.45",
+      "valueText": "107.44",
       "tone": "gold",
       "hint": "ดัชนีค่าเงินดอลลาร์สหรัฐฯ",
       "titleTh": "ดัชนีดอลลาร์สหรัฐฯ (DXY)",
