@@ -1,7 +1,7 @@
 {
   "version": 1,
   "dataDate": "ข้อมูล ณ 1 ม.ค. 2027 · 20:00 น.",
-  "updatedAtIso": "2027-01-01T13:00:00Z",
+  "updatedAtIso": "2027-01-01T20:14:54Z",
   "quantGlossary": [
     {
       "id": "dxy",
@@ -16,7 +16,7 @@
     {
       "id": "us10y",
       "term": "US10Y",
-      "valueText": "5.21%",
+      "valueText": "5.20%",
       "tone": "loss",
       "hint": "ผลตอบแทนพันธบัตรสหรัฐฯ 10 ปี",
       "titleTh": "US 10-Year Treasury Yield (US10Y)",
