@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "updatedAtIso": "2027-01-02T01:01:16Z",
-  "updatedAtBkk": "2 ม.ค. 2027 · 08:00 น.",
-  "dataDateLabel": "ข้อมูล ณ 2 ม.ค. 2027 · 08:00 น.",
+  "updatedAtIso": "2027-01-02T01:26:22Z",
+  "updatedAtBkk": "2 ม.ค. 2027 · 08:26 น.",
+  "dataDateLabel": "ข้อมูล ณ 2 ม.ค. 2027 · 08:26 น.",
   "dataDateShort": "2 ม.ค. 2027",
   "dataDateIso": "2027-01-02",
   "sourceLabel": "Market Snapshot · อัปเดตอัตโนมัติทุก 30 นาที + สตรีมคริปโตสด",
   "macroSnapshot": {
-    "asOf": "2 ม.ค. 2027 · 08:00 น.",
+    "asOf": "2 ม.ค. 2027 · 08:26 น.",
     "dxy": "107.44",
     "us10y": "5.20%",
     "vix": "17.69",
@@ -26,7 +26,7 @@
       "changePct": -0.9,
       "changeText": "-0.90%",
       "tone": "down",
-      "note": "อัปเดต 2 ม.ค. 2027 · 08:00 น."
+      "note": "อัปเดต 2 ม.ค. 2027 · 08:26 น."
     },
     {
       "id": "ndx",
@@ -37,7 +37,7 @@
       "changePct": -1.06,
       "changeText": "-1.06%",
       "tone": "down",
-      "note": "อัปเดต 2 ม.ค. 2027 · 08:00 น."
+      "note": "อัปเดต 2 ม.ค. 2027 · 08:26 น."
     },
     {
       "id": "dow",
@@ -48,7 +48,7 @@
       "changePct": -0.88,
       "changeText": "-0.88%",
       "tone": "down",
-      "note": "อัปเดต 2 ม.ค. 2027 · 08:00 น."
+      "note": "อัปเดต 2 ม.ค. 2027 · 08:26 น."
     },
     {
       "id": "nvda",
@@ -59,7 +59,7 @@
       "changePct": -1.33,
       "changeText": "-1.33%",
       "tone": "down",
-      "note": "อัปเดต 2 ม.ค. 2027 · 08:00 น."
+      "note": "อัปเดต 2 ม.ค. 2027 · 08:26 น."
     },
     {
       "id": "hsi",
@@ -70,7 +70,7 @@
       "changePct": 0.22,
       "changeText": "+0.22%",
       "tone": "up",
-      "note": "อัปเดต 2 ม.ค. 2027 · 08:00 น."
+      "note": "อัปเดต 2 ม.ค. 2027 · 08:26 น."
     },
     {
       "id": "ssec",
@@ -81,19 +81,19 @@
       "changePct": 0.76,
       "changeText": "+0.76%",
       "tone": "up",
-      "note": "อัปเดต 2 ม.ค. 2027 · 08:00 น."
+      "note": "อัปเดต 2 ม.ค. 2027 · 08:26 น."
     },
     {
       "id": "xauusd",
       "cat": "gold",
       "symbol": "XAUUSD",
-      "price": 3578.29,
-      "valueText": "$3,578.29/oz",
-      "changePct": 0.02,
-      "changeText": "+0.02%",
+      "price": 3577.45,
+      "valueText": "$3,577.45/oz",
+      "changePct": 0.0,
+      "changeText": "+0.00%",
       "thGoldBar": "ทองแท่ง 96.5% 57,600 / 57,800 บาท (คงที่)",
       "tone": "up",
-      "note": "อัปเดต 2 ม.ค. 2027 · 08:00 น."
+      "note": "อัปเดต 2 ม.ค. 2027 · 08:26 น."
     },
     {
       "id": "thgold",
@@ -106,7 +106,7 @@
       "changePct": 0.52,
       "changeText": "(คงที่)",
       "tone": "up",
-      "note": "อัปเดต 2 ม.ค. 2027 · 08:00 น. · สมาคมค้าทองคำ"
+      "note": "อัปเดต 2 ม.ค. 2027 · 08:26 น. · สมาคมค้าทองคำ"
     },
     {
       "id": "brent",
@@ -114,10 +114,10 @@
       "symbol": "Brent",
       "price": 90.33,
       "valueText": "$90.33/bbl",
-      "changePct": 7.1,
-      "changeText": "+7.10%",
+      "changePct": 0.0,
+      "changeText": "+0.00%",
       "tone": "up",
-      "note": "อัปเดต 2 ม.ค. 2027 · 08:00 น."
+      "note": "อัปเดต 2 ม.ค. 2027 · 08:26 น."
     },
     {
       "id": "wti",
@@ -128,29 +128,29 @@
       "changePct": 5.61,
       "changeText": "+5.61%",
       "tone": "up",
-      "note": "อัปเดต 2 ม.ค. 2027 · 08:00 น."
+      "note": "อัปเดต 2 ม.ค. 2027 · 08:26 น."
     },
     {
       "id": "btc",
       "cat": "crypto",
       "symbol": "BTC",
-      "price": 49044.0,
-      "valueText": "$49,044",
-      "changePct": -0.34,
-      "changeText": "-0.34%",
+      "price": 46923.0,
+      "valueText": "$46,923",
+      "changePct": -4.57,
+      "changeText": "-4.57%",
       "tone": "down",
-      "note": "อัปเดต 2 ม.ค. 2027 · 08:00 น."
+      "note": "อัปเดต 2 ม.ค. 2027 · 08:26 น."
     },
     {
       "id": "eth",
       "cat": "crypto",
       "symbol": "ETH",
-      "price": 1610.68,
-      "valueText": "$1,610.68",
-      "changePct": 1.5,
-      "changeText": "+1.50%",
-      "tone": "up",
-      "note": "อัปเดต 2 ม.ค. 2027 · 08:00 น."
+      "price": 1541.41,
+      "valueText": "$1,541.41",
+      "changePct": -3.03,
+      "changeText": "-3.03%",
+      "tone": "down",
+      "note": "อัปเดต 2 ม.ค. 2027 · 08:26 น."
     }
   ]
 }
